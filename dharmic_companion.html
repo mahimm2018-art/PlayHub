@@ -3,12 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tapestry of Wisdom | Parent & Toddler Recitation & Story Web</title>
-  <!-- Tailwind CSS -->
   <title>Tapestry of Wisdom – Indian & Bengali Parents Dharmic Companion for Toddlers</title>
-  <meta name="description" content="An interactive Sanskrit, English, and Bengali wisdom companion for Indian and Bengali parents. Includes Vidyaprashansa, Lokahitam Mama Karaniyam, Subhashitani, Panchatantra fables, and Tagore/Nazrul rhymes for toddlers.">
-  <meta name="keywords" content="Sanskrit shlokas for toddlers, Bengali rhymes for kids, Subhashitam meaning in Bengali and English, Vidyaprashansa shlokas, Lokahitam Mama Karaniyam meaning, Indian parenting wisdom, Dharmic stories for babies, Panchatantra stories for 2 year old">
-  <meta name="robots" content="index, follow">
+  <meta name="description" content="An interactive Sanskrit, English, and Bengali wisdom companion for Indian and Bengali parents. Includes Vidyaprashansa, Lokahitam Mama Karaniyam, Subhashitani, rhyming Bengali meanings, Panchatantra fables, and Tagore/Nazrul rhymes for toddlers." />
+  <meta name="keywords" content="Sanskrit shlokas for toddlers, Bengali rhymes for kids, Subhashitam meaning in Bengali and English, Vidyaprashansa shlokas, Lokahitam Mama Karaniyam meaning, Indian parenting wisdom, Dharmic stories for babies, Panchatantra stories for 2 year old, Tagore Nazrul poems for kids" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Tapestry of Wisdom / ToddlerMash" />
+
+  <!-- Open Graph / Social Sharing Tags -->
+  <meta property="og:title" content="Tapestry of Wisdom – Indian & Bengali Parents Dharmic Companion" />
+  <meta property="og:description" content="Devanagari shlokas, English & Bengali transliterations, rhyming Bengali meanings, word-by-word dictionaries, and toddler stories." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Search Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tapestry of Wisdom – Parent & Toddler Dharmic Companion",
+    "description": "Interactive collection of Sanskrit shlokas, Subhashitams, Lokahitam song, Panchatantra fables, and Bengali poetry with Devanagari, English & Bengali transliterations, rhyming Bengali meanings, and toddler activities.",
+    "inLanguage": ["en", "bn", "sa"],
+    "applicationCategory": "EducationalApplication",
+    "audience": {
+      "@type": "PeopleAudience",
+      "suggestedMinAge": 1,
+      "suggestedMaxAge": 8
+    }
+  }
+  </script>
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Fredoka & Nunito for playful kid-friendly UI, Noto Serif Devanagari & Bengali for crisp scripts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,7 +79,7 @@
     }
     .font-ben {
       font-family: 'Noto Serif Bengali', serif;
-      line-height: 1.8;
+      line-height: 1.85;
     }
     /* Custom scrollbar for category pills */
     .no-scrollbar::-webkit-scrollbar {
@@ -106,17 +129,22 @@
   <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b-2 border-marigold/30 shadow-sm">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <!-- Brand Logo -->
-        <div class="flex items-center gap-2.5 cursor-pointer" onclick="selectCategory('home')">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-saffron to-lotus flex items-center justify-center text-white text-2xl shadow-md animate-float">
+        <!-- Brand Logo & Back to ToddlerMash -->
+        <div class="flex items-center gap-2.5">
+          <div onclick="selectCategory('home')" class="cursor-pointer w-11 h-11 rounded-2xl bg-gradient-to-br from-saffron to-lotus flex items-center justify-center text-white text-2xl shadow-md animate-float">
             🪷
           </div>
           <div>
-            <h1 class="text-xl sm:text-2xl font-bold text-indigoDeep tracking-tight leading-none">
-              Tapestry of Wisdom
-            </h1>
-            <p class="text-xs sm:text-sm text-indigoDeep/70 font-semibold">
-              বিদ্যা ও গল্পের ঝুলি • Parent & Toddler Web
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 onclick="selectCategory('home')" class="cursor-pointer text-xl sm:text-2xl font-bold text-indigoDeep tracking-tight leading-none">
+                Tapestry of Wisdom
+              </h1>
+              <a href="index.html" class="px-2.5 py-0.5 rounded-full bg-peachSoft hover:bg-lotus hover:text-white text-lotus border border-lotus/30 text-xs font-bold transition-colors">
+                🎮 ToddlerMash Games
+              </a>
+            </div>
+            <p class="text-xs sm:text-sm text-indigoDeep/70 font-semibold mt-0.5">
+              বিদ্যা ও গল্পের ঝুলি • Parent & Toddler Dharmic Companion
             </p>
           </div>
         </div>
@@ -163,12 +191,12 @@
   <!-- Main Content Container -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
 
-    <!-- Search & Quick Filter Bar (Visible on non-home tabs or when searching) -->
+    <!-- Search & Quick Filter Bar -->
     <div id="searchBarWrapper" class="mb-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
       <div class="relative flex-1">
         <span class="absolute left-4 top-1/2 -translate-y-1/2 text-lg">🔍</span>
         <input type="text" id="searchInput" oninput="handleSearch(this.value)"
-          placeholder="Search verses, animals (lion, bee, elephant), Bengali rhymes, morning..."
+          placeholder="Search verses, animals (lion, bee, elephant, hanuman), Bengali rhymes..."
           class="w-full pl-11 pr-10 py-3 rounded-2xl bg-white border-2 border-marigold/40 focus:border-saffron focus:outline-none text-sm sm:text-base font-semibold shadow-sm" />
         <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-indigoDeep font-bold text-lg">✕</button>
       </div>
@@ -185,13 +213,13 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
           <div class="lg:col-span-2 space-y-3">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 text-saffron font-bold text-xs sm:text-sm shadow-sm">
-              <span>✨</span> <span>Samskara & Wonder for Little Ears</span>
+              <span>✨</span> <span>Samskara, Rhyming Bangla & Wonder for Little Ears</span>
             </div>
             <h2 class="text-2xl sm:text-4xl font-bold text-indigoDeep leading-tight">
               Sing, Play & Plant Timeless Seeds Together! 🌱
             </h2>
             <p class="text-sm sm:text-base text-indigoDeep/80 leading-relaxed">
-              At age two, children absorb melody, rhythm, and warmth long before literal definitions. Tap any time of day below or switch between <strong>🧸 Toddler Play</strong> and <strong>📖 Parent Study</strong> modes to explore Sanskrit shlokas, Bengali rhymes, and Panchatantra stories.
+              Every shloka and story now includes Devanagari, English & Bengali transliterations, plus a musical <strong>বাংলা ছন্দময় অর্থ (Rhyming Bengali Meaning)</strong> so you can recite the Sanskrit and immediately follow it with a playful Bengali rhyme!
             </p>
             <div class="pt-2 flex flex-wrap gap-2.5">
               <button onclick="openRandomStory()" class="px-5 py-3 rounded-2xl bg-saffron hover:bg-orange-500 text-white font-bold text-sm sm:text-base shadow-md transition-transform active:scale-95 flex items-center gap-2">
@@ -232,13 +260,13 @@
           <button onclick="filterByRoutine('mealtime')" class="text-left p-5 rounded-3xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 transition-all card-shadow group">
             <div class="text-4xl mb-2 group-hover:scale-110 transition-transform">🥣</div>
             <h4 class="font-bold text-lg text-indigoDeep">Mealtime & Sharing</h4>
-            <p class="text-xs text-indigoDeep/75 mt-1">Food prayer (Brahmarpanam), Annadānam, & Squirrel rhyme</p>
+            <p class="text-xs text-indigoDeep/75 mt-1">Annadānam, Squirrel & Guava rhyme, & Sweet Mango Karma</p>
           </button>
 
           <button onclick="filterByRoutine('playtime')" class="text-left p-5 rounded-3xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 transition-all card-shadow group">
             <div class="text-4xl mb-2 group-hover:scale-110 transition-transform">🦁</div>
             <h4 class="font-bold text-lg text-indigoDeep">Active Play & Animals</h4>
-            <p class="text-xs text-indigoDeep/75 mt-1">Lokahitam march, Sleeping Lion, Frog in Well, 5 Elements</p>
+            <p class="text-xs text-indigoDeep/75 mt-1">Lokahitam march, Sleeping Lion, Hanuman & Sun, Doves</p>
           </button>
 
           <button onclick="filterByRoutine('bedtime')" class="text-left p-5 rounded-3xl bg-purple-50 hover:bg-purple-100 border-2 border-purple-200 transition-all card-shadow group">
@@ -254,9 +282,9 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
             <h3 class="text-xl font-bold text-indigoDeep flex items-center gap-2">
-              <span>🌍</span> <span>Pañca Mahābhūta — The 5 Magic Elements Inside Us</span>
+              <span>🌍</span> <span>पञ्च महाभूतानि • The 5 Magic Elements Inside Us</span>
             </h3>
-            <p class="text-xs sm:text-sm text-indigoDeep/75">Tap each element with your toddler and touch or feel it around the room!</p>
+            <p class="text-xs sm:text-sm text-indigoDeep/75">Tap each element with your toddler to see its Sanskrit line, rhyming Bengali couplet, and touch game!</p>
           </div>
           <span class="text-xs font-bold px-3 py-1 rounded-full bg-mintSoft text-peacock self-start">Interactive Touch Game</span>
         </div>
@@ -354,13 +382,18 @@
     <span id="toastText">Message</span>
   </div>
 
-  <footer class="mt-10 py-6 bg-parchment border-t-2 border-marigold/30 text-center px-4">
+  <footer class="mt-10 py-6 bg-parchment border-t-2 border-marigold/30 text-center px-4 space-y-2">
     <p class="text-sm font-bold text-indigoDeep">
       🪷 Tapestry of Wisdom — Crafted for Little Hearts & Curious Minds
     </p>
-    <p class="text-xs text-indigoDeep/65 mt-1">
-      Recite with love, smile at the stories, and watch the seeds bloom over a lifetime.
+    <p class="text-xs text-indigoDeep/65">
+      Recite with love, enjoy the rhyming Bengali lines, and watch the seeds bloom over a lifetime.
     </p>
+    <div class="pt-1">
+      <a href="index.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-saffron hover:text-white text-indigoDeep border border-marigold/50 text-xs font-bold shadow-sm transition-all">
+        <span>🎮</span> <span>Back to ToddlerMash Ad-Free Games</span>
+      </a>
+    </div>
   </footer>
 
   <script>
@@ -395,60 +428,72 @@
       morningPalms: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="48" fill="#FEF3C7"/><text x="74" y="78" font-size="44">👐</text><text x="88" y="38" font-size="22">🌞</text></svg>`,
       earthLove: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="48" fill="#E6F9F6"/><text x="74" y="78" font-size="44">🌏</text><text x="132" y="52" font-size="22">👣</text></svg>`,
       lampLight: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><rect x="35" y="22" width="130" height="86" rx="20" fill="#312E81"/><text x="74" y="80" font-size="46">🪔</text><text x="126" y="48" font-size="20">✨</text></svg>`,
+      worldFamily: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="48" fill="#FFF0E5"/><text x="74" y="78" font-size="44">🌏</text><text x="40" y="54" font-size="22">🧒</text><text x="136" y="54" font-size="22">👧</text><text x="88" y="28" font-size="20">❤️</text></svg>`,
       dovesNet: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="48" fill="#E0F2FE"/><text x="62" y="65" font-size="30">🕊️</text><text x="108" y="65" font-size="30">🕊️</text><text x="85" y="92" font-size="30">🕊️</text></svg>`,
       monkeyCroc: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="48" fill="#DCFCE7"/><text x="62" y="76" font-size="36">🐒</text><text x="104" y="80" font-size="36">🐊</text></svg>`,
       ganeshaParents: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="48" fill="#FFE4E6"/><text x="74" y="78" font-size="44">🐘</text><text x="130" y="52" font-size="24">💖</text></svg>`,
+      hanumanSun: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="48" fill="#FEF3C7"/><text x="58" y="78" font-size="38">🐒</text><text x="108" y="62" font-size="36">🌞</text><text x="128" y="94" font-size="22">🥭</text></svg>`,
       palmTreeFlying: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="48" fill="#E0F2FE"/><text x="74" y="80" font-size="46">🌴</text><text x="128" y="45" font-size="22">☁️</text></svg>`,
       squirrelGuava: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="48" fill="#FEF3C7"/><text x="68" y="78" font-size="40">🐿️</text><text x="115" y="74" font-size="28">🍐</text></svg>`
     };
 
     // =========================================================================
-    // 2. COMPLETE STRUCTURED CONTENT DATABASE
+    // 2. COMPLETE STRUCTURED CONTENT DATABASE WITH RHYMING BENGALI MEANINGS
     // =========================================================================
     const CATEGORIES = [
       { id: 'home', label: 'Home Hub', icon: '🏠', desc: 'Daily routines, star tracker & 5 elements discovery' },
-      { id: 'vidya', label: 'Vidyāpraśaṃsā (9)', icon: '📚', desc: 'In Praise of Knowledge — 9 classical shlokas on why learning is the greatest treasure.' },
-      { id: 'lokahitam', label: 'Lokahitam Song (5)', icon: '🎶', desc: 'Dr. Shridhar Bhaskar Varnekar’s uplifting marching song about helping the world.' },
-      { id: 'subhashitam', label: 'Subhāṣitāni (12)', icon: '🦉', desc: '12 timeless Sanskrit gems of wit, nature, animals, and life wisdom.' },
-      { id: 'daily', label: 'Daily & Peace Mantras', icon: '🌅', desc: 'Morning, mealtime, lamp-lighting, and universal peace prayers.' },
-      { id: 'stories', label: 'Panchatantra & Epics', icon: '🦁', desc: 'Animal fables and epic character tales with one-line Sanskrit maxims.' },
-      { id: 'bengali', label: 'Bengali Gems (বাংলা)', icon: '🪷', desc: 'Beloved Tagore, Nazrul & traditional Bengali rhymes with transliteration & actions.' }
+      { id: 'vidya', label: 'Vidyāpraśaṃsā (9)', icon: '📚', desc: 'विद्याप्रशंसा — 9 classical shlokas on why learning is the greatest treasure, with rhyming Bengali meanings.' },
+      { id: 'lokahitam', label: 'Lokahitam Song (5)', icon: '🎶', desc: 'लोकहितं मम करणीयम् — Uplifting marching song about helping the world, with rhyming Bengali lines.' },
+      { id: 'subhashitam', label: 'Subhāṣitāni (12)', icon: '🦉', desc: 'सुभाषितानि — 12 timeless Sanskrit gems of wit, animals, and life wisdom with rhyming Bengali verses.' },
+      { id: 'daily', label: 'Daily & Peace Mantras', icon: '🌅', desc: 'दैनिक एवं शान्ति मन्त्राः — Morning, Earth, Lamp, Peace & One-World-Family prayers.' },
+      { id: 'stories', label: 'Panchatantra & Epics', icon: '🦁', desc: 'कथाः — Animal fables and epic character tales with Sanskrit maxims & rhyming Bengali morals.' },
+      { id: 'bengali', label: 'Bengali Gems (বাংলা)', icon: '🪷', desc: 'বাংলা মণিমাণিক্য — Beloved Tagore & Nazrul rhymes with transliteration and English meaning.' }
     ];
 
     const FIVE_ELEMENTS = [
       {
-        name: 'Pṛthvī (পৃথিবী)',
+        name: 'पृथ्वी • Pṛthvī (পৃথিবী)',
         english: 'Earth',
         emoji: '🌍',
         color: 'bg-amber-100 border-amber-300',
+        sktLine: 'पृथिवी माता धारयति सर्वम्',
+        bnRhyme: 'পৃথিবী মা ধরে আছেন মোদের সবার ভার, / মাটির মতো শক্ত হাড় গড়ল দেহখানি আর।',
         prompt: 'Stomp your feet gently on the floor! Feel how strong Mother Earth holds us up—just like our bones!'
       },
       {
-        name: 'Āpaḥ (আপঃ)',
+        name: 'आपः • Āpaḥ (আপঃ)',
         english: 'Water',
         emoji: '💧',
         color: 'bg-sky-100 border-sky-300',
+        sktLine: 'आपो हि ष्ठा मयोभुवः',
+        bnRhyme: 'জলই জীবন, নদীর ধারা বইছে কলকল, / তৃষ্ণা মেটায়, ফুল ফোটায়, দেহ রাখে সচল।',
         prompt: 'Take a sip of water or wiggle like a fish! Water keeps flowers, rivers, and our bodies fresh!'
       },
       {
-        name: 'Tejas (তেজস্)',
+        name: 'तेजस् • Tejas (তেজস্)',
         english: 'Fire / Warmth',
         emoji: '☀️',
         color: 'bg-orange-100 border-orange-300',
+        sktLine: 'तेजोऽसि तेजो मयि धेहि',
+        bnRhyme: 'সূর্যমামার মিষ্টি আলোয় উষ্ণ থাকে প্রাণ, / আঁধার নাশে প্রদীপশিখা, জ্বেলে জ্ঞানের গান।',
         prompt: 'Rub your palms together fast until they feel warm! That cozy warmth comes from the Sun!'
       },
       {
-        name: 'Vāyu (বায়ু)',
+        name: 'वायुः • Vāyuḥ (বায়ু)',
         english: 'Air / Breeze',
         emoji: '🌬️',
         color: 'bg-teal-100 border-teal-300',
+        sktLine: 'वायुरनिलममृतमथेदम्',
+        bnRhyme: 'বাতাস বয়ে যায় যে ছুটে শনশনিয়ে গান, / শ্বাস নিলে বুক ভরে ওঠে, সতেজ থাকে প্রাণ।',
         prompt: 'Take a big deep breath in and blow like the wind—whoooosh! Air dances inside our lungs!'
       },
       {
-        name: 'Ākāśa (আকাশ)',
+        name: 'आकाशः • Ākāśaḥ (আকাশ)',
         english: 'Sky / Space',
         emoji: '🌌',
         color: 'bg-purple-100 border-purple-300',
+        sktLine: 'आकाशवत् सर्वगतश्च नित्यः',
+        bnRhyme: 'নীল আকাশের বিশাল বুকে পাখিরা মেলে ডানা, / উদার মনে বাড়তে থাকো, নেইকো কোনো মানা।',
         prompt: 'Stretch both arms wide open up to the ceiling! Space gives room for birds to fly and us to grow!'
       }
     ];
@@ -468,6 +513,7 @@
         devanagari: 'विद्या ददाति विनयं विनयाद् याति पात्रताम्।\nपात्रत्वाद्धनमाप्नोति धनाद् धर्मस्ततः सुखम्॥१॥',
         enTranslit: 'Vidyā dadāti vinayaṃ vinayād yāti pātratām |\nPātratvāddhanamāpnoti dhanād dharmastataḥ sukham || 1 ||',
         bnTranslit: 'বিদ্যা দদাতি বিনয়ং বিনয়াদ্ যাতি পাত্রতাম্।\nপাত্রত্বাদ্ধনমাপ্নোতি ধনাদ্ ধর্মস্ততঃ সুখম্॥১॥',
+        bnRhyme: 'বিদ্যা আনে বিনয় মনে, বিনয় বাড়ায় যোগ্যতা,\nযোগ্যতা দেয় অগাধ ধন, ধনে ধর্ম ও সুখকথা।',
         words: [
           { skt: 'विद्या (Vidyā)', mean: 'Knowledge / জ্ঞান' },
           { skt: 'ददाति (dadāti)', mean: 'Gives / দেয়' },
@@ -493,6 +539,7 @@
         devanagari: 'न चौरहार्यं न च राजहार्यं न भ्रातृभाज्यं न च भारकारि।\nव्यये कृते वर्धत एव नित्यं विद्याधनं सर्वधनप्रधानम्॥२॥',
         enTranslit: 'Na caurahāryaṃ na ca rājahāryaṃ na bhrātṛbhājyaṃ na ca bhārakāri |\nVyaye kṛte vardhata eva nityaṃ vidyādhanaṃ sarvadhanapradhānam || 2 ||',
         bnTranslit: 'ন চোরহার্যং ন চ রাজহার্যং ন ভ্রাতৃভাজ্যং ন চ ভারকারি।\nব্যয়ে কৃতে বর্ধত এব নিত্যং বিদ্যাধনং সর্বধনপ্রধানম্॥২॥',
+        bnRhyme: 'চোরে না পারে চুরি করিতে, রাজাও না পারে কাড়িতে ধন,\nভাইয়ে না পারে ভাগ করিতে, বোঝাও নহে কদাচন;\nযতই বিলাও নিত্য বাড়ে, বিদ্যাধনই শ্রেষ্ঠ ধন।',
         words: [
           { skt: 'न चौरहार्यम् (na caurahāryam)', mean: 'Cannot be stolen / চোরে নিতে পারে না' },
           { skt: 'न राजहार्यम् (na rājahāryam)', mean: 'Cannot be seized by kings / রাজা কাড়তে পারে না' },
@@ -518,6 +565,7 @@
         devanagari: 'मातेव रक्षति पितेव हिते नियुङ्क्ते\nकान्तेव चाभिरमयत्यपनीय खेदम्।\nलक्ष्मीं तनोति वितनोति च दिक्षु कीर्तिं\nकिं किं न साधयति कल्पलतेव विद्या॥३॥',
         enTranslit: 'Māteva rakṣati piteva hite niyuṅkte\nKānteva cābhiramayatyapanīya khedam |\nLakṣmīṃ tanoti vitanoti ca dikṣu kīrtiṃ\nKiṃ kiṃ na sādhayati kalpalateva vidyā || 3 ||',
         bnTranslit: 'মাতেব রক্ষতি পিতেব হিতে নিযুঙ্ক্তে\nকান্তেব চাভিরময়ত্যপনীয় খেদম্।\nলক্ষ্মীং তনোতি বিতনোতি চ দিক্ষু কীর্তিং\nকিং কিং ন সাধয়তি কল্পলতেব বিদ্যা॥৩॥',
+        bnRhyme: 'মায়ের মতো আগলে রাখে, বাবার মতো দেখায় পথ,\nপ্রিয়ার মতো দুঃখ ভুলিয়ে পূর্ণ করে মনের রথ;\nলক্ষ্মী আনে, ছড়ায় যশ দিক-দিগন্তে দিবারাত,\nকল্পলতা বিদ্যাদেবী পূর্ণ করেন সবই সাধ।',
         words: [
           { skt: 'मातेव रक्षति (māteva rakṣati)', mean: 'Protects like a mother / মায়ের মতো রক্ষা করে' },
           { skt: 'पितेव हिते (piteva hite)', mean: 'Guides in good like a father / বাবার মতো মঙ্গলে নিযুক্ত করে' },
@@ -542,6 +590,7 @@
         devanagari: 'कामधेनुगुणा विद्या ह्यकाले फलदायिनी।\nप्रवासे मातृसदृशी विद्या गुप्तं धनं स्मृतम्॥४॥',
         enTranslit: 'Kāmadhenuguṇā vidyā hyakāle phaladāyinī |\nPravāse mātṛsadṛśī vidyā guptaṃ dhanaṃ smṛtam || 4 ||',
         bnTranslit: 'কামধেনুগুণা বিদ্যা হ্যকালে ফলদায়িনী।\nপ্রবাসে মাতৃসদৃশী বিদ্যা গুপ্তং ধনং স্মৃতম্॥৪॥',
+        bnRhyme: 'কামধেনু সম বিদ্যা অসময়েও দেয় যে ফল,\nপ্রবাসে সে মায়ের মতো, গোপন ধন সে সম্বল।',
         words: [
           { skt: 'कामधेनुगुणा (kāmadhenuguṇā)', mean: 'Like Kamadhenu (wish-cow) / কামধেনুর মতো গুণযুক্ত' },
           { skt: 'अकाले फलदायिनी (akāle phaladāyinī)', mean: 'Bears fruit even in hard times / অসময়েও ফল দেয়' },
@@ -565,6 +614,7 @@
         devanagari: 'पुस्तकस्था तु या विद्या परहस्तगतं धनम्।\nकार्यकाले समुत्पन्ने न सा विद्या न तद्धनम्॥५॥',
         enTranslit: 'Pustakasthā tu yā vidyā parahastagataṃ dhanam |\nKāryakāle samutpanne na sā vidyā na taddhanam || 5 ||',
         bnTranslit: 'পুস্তকস্থা তু যা বিদ্যা পরহস্তগতং ধনম্।\nকার্যকালে সমুৎপন্নে ন সা বিদ্যা ন তদ্ধনম্॥৫॥',
+        bnRhyme: 'বইয়ের পাতায় আটকা বিদ্যা, পরের হাতে থাকা ধন,\nকাজের বেলায় মিলবে না তা, বৃথাই তবে আয়োজন।',
         words: [
           { skt: 'पुस्तकस्था (pustakasthā)', mean: 'Remaining only in a book / বইয়ের মধ্যে থাকা' },
           { skt: 'परहस्तगतम् (parahastagatam)', mean: 'In someone else’s hands / অন্যের হাতে থাকা' },
@@ -588,6 +638,7 @@
         devanagari: 'अन्नदानं परं दानं विद्यादानं ततः परम्।\nअन्नेन क्षणिका तृप्तिर्यावज्जीवं च विद्यया॥६॥',
         enTranslit: 'Annadānaṃ paraṃ dānaṃ vidyādānaṃ tataḥ param |\nAnnena kṣaṇikā tṛptiryāvajjīvaṃ ca vidyayā || 6 ||',
         bnTranslit: 'অন্নদানং পরং দানং বিদ্যাদানং ততঃ পরম্।\nঅন্নেন ক্ষণিকা তৃপ্তির্যাবজ্জীবং চ বিদ্যয়া॥৬॥',
+        bnRhyme: 'অন্নদান সে পরম দান, বিদ্যাদান তার চেয়েও বড়,\nঅন্নে মেটে ক্ষণিক ক্ষুধা, বিদ্যায় বাঁচে জীবনভর।',
         words: [
           { skt: 'अन्नदानम् (annadānam)', mean: 'Gift of food / অন্ন দান' },
           { skt: 'विद्यादानम् (vidyādānam)', mean: 'Gift of knowledge / বিদ্যা দান' },
@@ -611,6 +662,7 @@
         devanagari: 'विद्याधनं श्रेष्ठधनं तन्मूलमितरद्धनम्।\nदानेन वर्धते नित्यं न भाराय न च नीयते॥७॥',
         enTranslit: 'Vidyādhanaṃ śreṣṭhadhanaṃ tanmūlamitaraddhanam |\nDānena vardhate nityaṃ na bhārāya na ca nīyate || 7 ||',
         bnTranslit: 'বিদ্যাধনং শ্রেষ্ঠধনং তন্মূলমিতরদ্ধনম্।\nদানেন বর্ধতে নিত্যং ন ভারায় ন চ নীয়তে॥৭॥',
+        bnRhyme: 'বিদ্যাধনই শ্রেষ্ঠ ধন, সব ধনেরই মূল যে তাই,\nদান করিলে নিত্য বাড়ে, বোঝাও নয়, হারায় নাই।',
         words: [
           { skt: 'श्रेष्ठधनम् (śreṣṭhadhanam)', mean: 'Supreme wealth / শ্রেষ্ঠ সম্পদ' },
           { skt: 'तन्मूलम् (tanmūlam)', mean: 'Rooted in that / সেটাই যার মূল' },
@@ -634,6 +686,7 @@
         devanagari: 'तपो विद्या च विप्रस्य निःश्रेयसकरं परम्।\nतपसा किल्विषं हन्ति विद्ययाऽमृतमश्नुते॥८॥',
         enTranslit: 'Tapo vidyā ca viprasya niḥśreyasakaraṃ param |\nTapasā kilviṣaṃ hanti vidyayā\'mṛtamaśnute || 8 ||',
         bnTranslit: 'তপো বিদ্যা চ বিপ্রস্য নিঃশ্রেয়সকরং পরম্।\nতপসা কিল্বিষং হন্তি বিদ্যয়াঽমৃতমশ্নুতে॥৮॥',
+        bnRhyme: 'তপস্যা আর বিদ্যা দুয়ে আনে পরম কল্যাণ,\nতপস্যায় সব পাপ নাশে, বিদ্যায় মিলে অমৃতপ্রাণ।',
         words: [
           { skt: 'तपः (tapaḥ)', mean: 'Disciplined effort, focus / তপস্যা, সাধনা' },
           { skt: 'निःश्रेयसकरम् (niḥśreyasakaram)', mean: 'Bringer of ultimate well-being / পরম কল্যাণকারী' },
@@ -656,6 +709,7 @@
         devanagari: 'धनं धनं नैव मतं बुधानां विद्यैव वित्तं मतमस्ति तेषाम्।\nचौरो न यां चोरयितुं समर्थो भूपोऽपहर्तुं न च यां समर्थः॥९॥',
         enTranslit: 'Dhanaṃ dhanaṃ naiva mataṃ budhānāṃ vidyaiva vittaṃ matamasti teṣām |\nCauro na yāṃ corayituṃ samartho bhūpo\'pahartuṃ na ca yāṃ samarthaḥ || 9 ||',
         bnTranslit: 'ধনং ধনং নৈব মতং বুধানাং বিদ্যৈব বিত্তং মতমস্তি তেষাম্।\nচৌরো ন যাং চোরয়িতুং সমর্থো ভূপোঽপহর্তুং ন চ যাং সমর্থঃ॥৯॥',
+        bnRhyme: 'টাকাকড়ি নয়কো আসল, জ্ঞানীর মতে বিদ্যাই ধন,\nচোর বা রাজা কেউ পারে না কাড়তে কভু সেই রতন।',
         words: [
           { skt: 'बुधानाम् मतम् (budhānām matam)', mean: 'Belief of the wise / জ্ঞানীদের মত' },
           { skt: 'विद्यैव वित्तम् (vidyaiva vittam)', mean: 'Knowledge alone is wealth / একমাত্র বিদ্যাই প্রকৃত সম্পদ' },
@@ -681,6 +735,7 @@
         devanagari: 'मनसा सततं स्मरणीयम्\nवचसा सततं वदनीयम्\nलोकहितं मम करणीयम् ॥ ॥ लोकहितं ॥',
         enTranslit: 'Manasā satataṃ smaraṇīyam\nVacasā satataṃ vadanīyam\nLokahitaṃ mama karaṇīyam || || Lokahitaṃ ||',
         bnTranslit: 'মনসা সততং স্মরণীয়ম্\nবচসা সততং বদনীয়ম্\nলোকহিতং মম করণীয়ম্ ॥ ॥ লোকহিতং ॥',
+        bnRhyme: 'মনে মনে সদা স্মরণ করিব,\nমুখে মুখে সদা তাহাই বলিব,\nজগতের ভালো আমায় করিতে হবে।',
         words: [
           { skt: 'मनसा (manasā)', mean: 'With the mind / মনের দ্বারা' },
           { skt: 'सततम् (satatam)', mean: 'Always / সর্বদা' },
@@ -706,6 +761,7 @@
         devanagari: 'न भोगभवने रमणीयम्\nन च सुखशयने शयनीयम् ।\nअहर्निशं जागरणीयम्\nलोकहितं मम करणीयम् ॥ ॥१॥',
         enTranslit: 'Na bhogabhavane ramaṇīyam\nNa ca sukhaśayane śayanīyam |\nAharniśaṃ jāgaraṇīyam\nLokahitaṃ mama karaṇīyam || || 1 ||',
         bnTranslit: 'ন ভোগভবনে রমণীয়ম্\nন চ সুখশয়নে শয়নীয়ম্ ।\nঅহর্নিশং জাগরণীয়ম্\nলোকহিতং মম করণীয়ম্ ॥ ॥১॥',
+        bnRhyme: 'বিলাসের ঘরে রব না মগন,\nআরামের খাটে নয়কো শয়ন,\nদিনরাত জেগে থাকিতে হইবে,\nজগতের ভালো আমায় করিতে হবে।',
         words: [
           { skt: 'भोगभवने (bhogabhavane)', mean: 'In a palace of luxury / বিলাসবহুল প্রাসাদে' },
           { skt: 'रमणीयम् (ramaṇīyam)', mean: 'Should lounge lazily / বিলাসে মত্ত হওয়া উচিত' },
@@ -730,6 +786,7 @@
         devanagari: 'न जातु दुःखं गणनीयम्\nन च निजसौख्यं मननीयम् ।\nकार्यक्षेत्रे त्वरणीयम्\nलोकहितं मम करणीयम् ॥ ॥२॥',
         enTranslit: 'Na jātu duḥkhaṃ gaṇanīyam\nNa ca nijasaukhyaṃ mananīyam |\nKāryakṣetre tvaraṇīyam\nLokahitaṃ mama karaṇīyam || || 2 ||',
         bnTranslit: 'ন জাতু দুঃখং গণনীয়ম্\nন চ নিজসৌখ্যং মননীয়ম্ ।\nকার্যক্ষেত্রে ত্বরণীয়ম্\nলোকহিতং মম করণীয়ম্ ॥ ॥২॥',
+        bnRhyme: 'নিজের দুঃখ গনিব না আর,\nনিজের সুখের ভাবনা ছাড়,\nকাজের মাঠে ছুটিয়া চলিব,\nজগতের ভালো আমায় করিতে হবে।',
         words: [
           { skt: 'न जातु (na jātu)', mean: 'Never at all / কখনোই না' },
           { skt: 'दुःखं गणनीयम् (duḥkhaṃ gaṇanīyam)', mean: 'Count troubles / দুঃখ গণনা করা উচিত' },
@@ -754,6 +811,7 @@
         devanagari: 'दुःखसागरे तरणीयम्\nकष्टपर्वते चरणीयम् ।\nविपत्तिविपिने भ्रमणीयम्\nलोकहितं मम करणीयम् ॥ ॥३॥',
         enTranslit: 'Duḥkhasāgare taraṇīyam\nKaṣṭaparvate caraṇīyam |\nVipattivipine bhramaṇīyam\nLokahitaṃ mama karaṇīyam || || 3 ||',
         bnTranslit: 'দুঃখসাগরে তরণীয়ম্\nকষ্টপর্বতে চরণীয়ম্ ।\nবিপত্তিবিপিনে ভ্রমণীয়ম্\nলোকহিতং মম করণীয়ম্ ॥ ॥৩॥',
+        bnRhyme: 'দুঃখসাগর সাঁতরে যাব,\nকষ্টপাহাড় ডিঙিয়ে যাব,\nবিপদের বনে নির্ভয়ে চলিব,\nজগতের ভালো আমায় করিতে হবে।',
         words: [
           { skt: 'दुःखसागरे (duḥkhasāgare)', mean: 'In the ocean of sorrow / দুঃখরূপ সাগরে' },
           { skt: 'तरणीयम् (taraṇīyam)', mean: 'Must swim across / সাঁতার কেটে পার হতে হবে' },
@@ -778,6 +836,7 @@
         devanagari: 'गहनारण्ये घनान्धकारे\nबन्धुजना ये स्थिता गह्वरे ।\nतत्र मया सञ्चरणीयम्\nलोकहितं मम करणीयम् ॥ ॥४॥',
         enTranslit: 'Gahanāraṇye ghanāndhakāre\nBandhujanā ye sthitā gahvare |\nTatra mayā sañcaraṇīyam\nLokahitaṃ mama karaṇīyam || || 4 ||',
         bnTranslit: 'গহনারণ্যে ঘনান্ধকারে\nবন্ধুজনা যে স্থিতা গহ্বরে ।\nতত্র ময়া সঞ্চরণীয়ম্\nলোকহিতং মম করণীয়ম্ ॥ ॥৪॥',
+        bnRhyme: 'গভীর বনের ঘন আঁধারে,\nভাইবোনেরা আটকা গহ্বরে,\nআলো হাতে সেথা ছুটিয়া চলিব,\nজগতের ভালো আমায় করিতে হবে।',
         words: [
           { skt: 'गहनारण्ये (gahanāraṇye)', mean: 'In the dense forest / গভীর অরণ্যে' },
           { skt: 'घनान्धकारे (ghanāndhakāre)', mean: 'In pitch darkness / ঘন অন্ধকারে' },
@@ -803,6 +862,7 @@
         devanagari: 'अपूर्वः कोऽपि कोशोऽयं विद्यते तव भारति।\nव्ययतो वृद्धिमाप्नोति क्षयमायाति सञ्चयात्॥१॥',
         enTranslit: 'Apūrvaḥ ko\'pi kośo\'yaṃ vidyate tava bhārati |\nVyayato vṛddhimāpnoti kṣayamāyāti sañcayāt || 1 ||',
         bnTranslit: 'অপূর্বঃ কোঽপি কোশোঽয়ং বিদ্যতে তব ভারতি।\nব্যয়তো বৃদ্ধিমাপ্নোতি ক্ষয়মায়াতি সঞ্চয়াত্॥১॥',
+        bnRhyme: 'অপূর্ব এক ভান্ডার তব, ওগো দেবী ভারতী,\nবিলিয়ে দিলে বাড়তে থাকে, জমিয়ে রাখলে হয় ক্ষতি।',
         words: [
           { skt: 'अपूर्वः कोशः (apūrvaḥ kośaḥ)', mean: 'Extraordinary treasure / অপূর্ব ভান্ডার' },
           { skt: 'भारति (bhārati)', mean: 'O Goddess Saraswati / হে সরস্বতী' },
@@ -826,6 +886,7 @@
         devanagari: 'रात्रिर्गमिष्यति भविष्यति सुप्रभातं / भास्वान् उदेष्यति हसिष्यति पङ्कजश्रीः।\nइत्थं विचिन्तयति कोशगते द्विरेफे / हा हन्त हन्त नलिनीं गज उज्जहार॥२॥',
         enTranslit: 'Rātrirgamiṣyati bhaviṣyati suprabhātaṃ / bhāsvān udeṣyati hasiṣyati paṅkajaśrīḥ |\nItthaṃ vicintayati kośagate dvirephe / hā hanta hanta nalinīṃ gaja ujjahāra || 2 ||',
         bnTranslit: 'রাত্রির্গমিষ্যতি ভবিষ্যতি সুপ্রভাতং / ভাস্বান্ উদেয়তি হসিষ্যতি পঙ্কজশ্রীঃ।\nইত্থং বিচিন্তয়তি কোশগতে দ্বিরেফে / হা হন্ত হন্ত নলিনীং গজ উজ্জহার॥২॥',
+        bnRhyme: 'রাত পোহাবে, ভোর হইবে, ফুটবে পদ্ম হাসিমুখে—\nপদ্মকোষে বন্দি ভ্রমর ভাবছিল তাই পরম সুখে;\nহায় হায়! সে ভাবতে ভাবতে হাতি এসে উপড়ে নিল ফুল।',
         words: [
           { skt: 'रात्रिर्गमिष्यति (rātrirgamiṣyati)', mean: 'Night will pass / রাত চলে যাবে' },
           { skt: 'सुप्रभातम् (suprabhātam)', mean: 'Beautiful morning / সুন্দর সকাল' },
@@ -849,6 +910,7 @@
         devanagari: 'उद्यमेन हि सिध्यन्ति कार्याणि न मनोरथैः।\nन हि सुप्तस्य सिंहस्य प्रविशन्ति मुखे मृगाः॥३॥',
         enTranslit: 'Udyamena hi sidhyanti kāryāṇi na manorathaiḥ |\nNa hi suptasya siṃhasya praviśanti mukhe mṛgāḥ || 3 ||',
         bnTranslit: 'উদ্যমেন হি সিধ্যন্তি কার্যাণি ন মনোরথৈঃ।\nন হি সুপ্তস্য সিংহস্য প্রবিশন্তি মুখে মৃগাঃ॥৩॥',
+        bnRhyme: 'চেষ্টা করলে কাজ সফল হয়, শুধুই ইচ্ছায় নয়,\nঘুমন্ত সিংহের মুখে হরিণ আপনি এসে ঢোকে নাকি হায়?',
         words: [
           { skt: 'उद्यमेन (udyamena)', mean: 'By effort/hard work / পরিশ্রমের দ্বারা' },
           { skt: 'सिध्यन्ति कार्याणि (sidhyanti kāryāṇi)', mean: 'Tasks succeed / কাজ সফল হয়' },
@@ -872,6 +934,7 @@
         devanagari: 'तावद् गर्जति मण्डूकः कूपमाश्रित्य निर्भयः।\nयावत् करिकराकारः कृष्णसर्पो न विद्यते॥४॥',
         enTranslit: 'Tāvad garjati maṇḍūkaḥ kūpamāśritya nirbhayaḥ |\nYāvat karikarākāraḥ kṛṣṇasarpo na vidyate || 4 ||',
         bnTranslit: 'তাবদ্ গর্জতি মণ্ডূকঃ কূপমাশ্রিত্য নির্ভয়ঃ।\nযাবৎ করিকরাকারঃ কৃষ্ণসর্পো ন বিদ্যতে॥৪॥',
+        bnRhyme: 'কুয়োর ভেতর ছোট্ট ব্যাঙ ডাকে গলা ফাটিয়ে,\nযতক্ষণ না কালো সাপ আসে সেথায় ধেয়ে।',
         words: [
           { skt: 'तावत् गर्जति (tāvat garjati)', mean: 'Roars/croaks until / ততক্ষণ গর্জন করে' },
           { skt: 'मण्डूकः (maṇḍūkaḥ)', mean: 'Frog / ব্যাঙ' },
@@ -896,6 +959,7 @@
         devanagari: 'ऋणकर्ता पिता शत्रुर्माता च व्यभिचारिणी।\nभार्या रूपवती शत्रुः पुत्रः शत्रुरपण्डितः॥५॥',
         enTranslit: 'Ṛṇakartā pitā śatrurmātā ca vyabhicāriṇī |\nBhāryā rūpavatī śatruḥ putraḥ śatrurapaṇḍitaḥ || 5 ||',
         bnTranslit: 'ঋণকর্তা পিতা শত্রুর্মাতা চ ব্যভিচারিণী।\nভার্যা রূপবতী শত্রুঃ পুত্রঃ শত্রুরপণ্ডিতঃ॥৫॥',
+        bnRhyme: 'ঋণী পিতা, অসৎ মাতা, অহংকারী সঙ্গীজন,\nমূর্খ সন্তান—গৃহের মাঝে শত্রু সম এই চারজন।',
         words: [
           { skt: 'ऋणकर्ता पिता (ṛṇakartā pitā)', mean: 'Father who leaves debts / ঋণগ্রস্ত পিতা' },
           { skt: 'शत्रुः (śatruḥ)', mean: 'Enemy (harmful to peace) / শত্রু' },
@@ -917,6 +981,7 @@
         devanagari: 'एका भार्या समररसिका निम्नगा च द्वितीया / पुत्रोऽप्येको द्विरदवदनः षण्मुखश्च द्वितीयः।\nनन्दी भृङ्गी च कपिवदनो वाहनं पुङ्गवेशः / स्मारं स्मारं स्वगृहचरितं भस्मदेहो महेशः॥६॥',
         enTranslit: 'Ekā bhāryā samararasikā nimnagā ca dvitīyā / putro\'pyeko dviradavadanaḥ ṣaṇmukhaśca dvitīyaḥ |\nNandī bhṛṅgī ca kapivadano vāhanaṃ puṅgaveśaḥ / smāraṃ smāraṃ svagṛhacaritaṃ bhasmadeho maheśaḥ || 6 ||',
         bnTranslit: 'একা ভার্যা সমররসিকা নিম্নগা চ দ্বিতীয়া / পুত্রোঽপ্যেকো দ্বিরদবদনঃ ষণ্মুখশ্চ দ্বিতীয়ঃ।\nনন্দী ভৃঙ্গী চ কপিবদনো বাহনং পুঙ্গবেশঃ / স্মারং স্মারং স্বগৃহচরিতং ভস্মদেহো মহেশঃ॥৬॥',
+        bnRhyme: 'এক গিন্নি যুদ্ধপ্রিয়, আরেকজন তো নদী,\nএক ছেলের হাতির মাথা, অন্যজনের ছয়টি গদি;\nবাঁদর-ষাঁড়ের কাণ্ড দেখে শিবের মাথায় হাত,\nভস্ম মেখে ভাবেন বসে সংসারের উৎপাত!',
         words: [
           { skt: 'समररसिका (samararasikā)', mean: 'Warrior Goddess (Durga) / যুদ্ধপ্রিয় (দুর্গা)' },
           { skt: 'निम्नगा (nimnagā)', mean: 'Flowing river (Ganga) / নদী (গঙ্গা)' },
@@ -941,6 +1006,7 @@
         devanagari: 'चिता चिन्ता द्वयोर्मध्ये चिन्ता नाम गरीयसी।\nचिता दहति निर्जीवं चिन्ता प्राणसमं वपुः॥७॥',
         enTranslit: 'Citā cintā dvayormadhye cintā nāma garīyasī |\nCitā dahati nirjīvaṃ cintā prāṇasamaṃ vapuḥ || 7 ||',
         bnTranslit: 'চিতা চিন্তা দ্বয়োর্মধ্যে চিন্তা নাম গরীয়সী।\nচিতা দহতি নির্জীবং চিন্তা প্রাণসমং বপুঃ॥৭॥',
+        bnRhyme: 'চিতা আর চিন্তা—এই দুয়ের মাঝে চিন্তাই বড় দাহ,\nচিতা পোড়ায় নিথর দেহ, চিন্তা পোড়ায় জীবন্ত প্রাণ।',
         words: [
           { skt: 'चिता (citā)', mean: 'Funeral pyre / চিতা' },
           { skt: 'चिन्ता (cintā)', mean: 'Worry, anxiety / দুশ্চিন্তা' },
@@ -964,6 +1030,7 @@
         devanagari: 'अतिथिर्बालकश्चैव राजा भार्या तथैव च।\nअस्ति नास्ति न जानन्ति देहि देहि पुनः पुनः॥८॥',
         enTranslit: 'Atithirbālakaścaiva rājā bhāryā tathaiva ca |\nAsti nāsti na jānanti dehi dehi punaḥ punaḥ || 8 ||',
         bnTranslit: 'অতিথির্বালকশ্চৈব রাজা ভার্যা তথৈব চ।\nঅস্তি নাস্তি ন জানন্তি দেহি দেহি পুনঃ পুনঃ॥৮॥',
+        bnRhyme: 'অতিথি আর ছোট্ট শিশু, রাজা এবং গিন্নিমা,\n‘আছে’ কি ‘নেই’ বোঝেন না কেউ—বলেন শুধু ‘দাও, দাও না!’',
         words: [
           { skt: 'अतिथिः (atithiḥ)', mean: 'Guest / অতিথি' },
           { skt: 'बालकः (bālakaḥ)', mean: 'Little child / ছোট শিশু' },
@@ -987,6 +1054,7 @@
         devanagari: 'यौवनं धनसम्पत्तिः प्रभुत्वमविवेकिता।\nएकैकमप्यनर्थाय किमु यत्र चतुष्टयम्॥९॥',
         enTranslit: 'Yauvanaṃ dhanasampattiḥ prabhutvamavivekitā |\nEkaikamapyanarthāya kimu yatra catuṣṭayam || 9 ||',
         bnTranslit: 'যৌবনং ধনসম্পত্তিঃ প্রভুত্বমবিবেকিতা।\nএকৈকমপ্যনর্থায় কিমু যত্র চতুষ্টয়ম্॥৯॥',
+        bnRhyme: 'যৌবন, ধন, ক্ষমতা আর অবিবেচক মন,\nএক-একটিতেই বিপদ ঘনায়, চারটি মিললে সর্বনাশন!',
         words: [
           { skt: 'यौवनम् (yauvanam)', mean: 'Youth / যৌবন' },
           { skt: 'धनसम्पत्तिः (dhanasampattiḥ)', mean: 'Wealth / ধনসম্পদ' },
@@ -1010,6 +1078,7 @@
         devanagari: 'खादितुं प्राप्यते यावत् तावदेव हि बन्धुता।\nशिशिरे पद्मिनीं भृङ्गः कटाक्षेणापि नेक्षते॥१०॥',
         enTranslit: 'Khādituṃ prāpyate yāvat tāvadeva hi bandhutā |\nŚiśire padminīṃ bhṛṅgaḥ kaṭākṣeṇāpi nekṣate || 10 ||',
         bnTranslit: 'খাদিতুং প্রাপ্যতে যাবৎ তাবদেব হি বন্ধুতা।\nশিশিরে পদ্মিনীং ভৃঙ্গঃ কটাক্ষেণাপি নেক্ষতে॥১০॥',
+        bnRhyme: 'যতক্ষণ খাবার মেলে, ততক্ষণই বন্ধুতা,\nশীতে পদ্ম শুকিয়ে গেলে ভ্রমরও দেয় শূন্যতা।',
         words: [
           { skt: 'खादितुम् प्राप्यते (khāditum prāpyate)', mean: 'Food/gain is received / খাওয়ার জন্য পাওয়া যায়' },
           { skt: 'बन्धुता (bandhutā)', mean: 'Friendship / বন্ধুত্ব' },
@@ -1033,6 +1102,7 @@
         devanagari: 'वासांसि जीर्णानि यथा विहाय , नवानि गृह्णाति नरोऽपराणि।\nतथा शरीराणि विहाय जीर्णा-न्यन्यानि संयाति नवानि देही॥११॥',
         enTranslit: 'Vāsāṃsi jīrṇāni yathā vihāya, navāni gṛhṇāti naro\'parāṇi |\nTathā śarīrāṇi vihāya jīrṇā-nyanyāni saṃyāti navāni dehī || 11 ||',
         bnTranslit: 'বাসাংসি জীর্ণানি যথা বিহায় , নবানি গৃহ্ণাতি নরোঽপরাণি।\nতথা শরীরাণি বিহায় জীর্ণা-ন্যন্যানি সংযাতি নবানি দেহী॥১১॥',
+        bnRhyme: 'পুরনো জামা ছেড়ে যেমন নতুন জামা পরি,\nতেমনি আত্মা পুরনো দেহ ছেড়ে নতুন দেহ ধরি।',
         words: [
           { skt: 'वासांसि जीर्णानि (vāsāṃsi jīrṇāni)', mean: 'Worn-out clothes / পুরনো জামাকাপড়' },
           { skt: 'विहाय (vihāya)', mean: 'Discarding / ত্যাগ করে' },
@@ -1056,6 +1126,7 @@
         devanagari: 'अवश्यमेव भोक्तव्यं कृतं कर्म शुभाशुभम्।\nनाभुक्तं क्षीयते कर्म कल्पकोटिशतैरपि॥१२॥',
         enTranslit: 'Avaśyameva bhoktavyaṃ kṛtaṃ karma śubhāśubham |\nNābhuktaṃ kṣīyate karma kalpakoṭiśatairapi || 12 ||',
         bnTranslit: 'অবশ্যমেব ভোক্তব্যং কৃতং কর্ম শুভাশুভম্।\nনাভুক্তং ক্ষীয়তে কর্ম কল্পকোটিশতৈরপি॥১২॥',
+        bnRhyme: 'ভালো-মন্দ কর্মের ফল ভোগ করিতেই হয়,\nশত কোটি যুগ পেরোলেও কর্মফল হয় না ক্ষয়।',
         words: [
           { skt: 'अवश्यमेव भोक्तव्यम् (avaśyameva bhoktavyaṃ)', mean: 'Inevitably experienced / অবশ্যই ভোগ করতে হয়' },
           { skt: 'कृतं कर्म (kṛtaṃ karma)', mean: 'Action performed / কৃত কর্ম' },
@@ -1080,6 +1151,7 @@
         devanagari: 'कराग्रे वसते लक्ष्मीः करमध्ये सरस्वती।\nकरमूले तु गोविन्दः प्रभाते करदर्शनम्॥',
         enTranslit: 'Karāgre vasate lakṣmīḥ karamadhye sarasvatī |\nKaramūle tu govindaḥ prabhāte karadarśanam ||',
         bnTranslit: 'করাগ্রে বসতে লক্ষ্মীঃ করমধ্যে সরস্বতী।\nকরমূলে তু গোবিন্দঃ প্রভাতে করদর্শনম্॥',
+        bnRhyme: 'হাতের আগায় লক্ষ্মী থাকেন, মাঝে সরস্বতী,\nহাতের মূলে গোবিন্দ—প্রভাতে করি প্রণতি।',
         words: [
           { skt: 'कराग्रे (karāgre)', mean: 'At the fingertips / হাতের আঙুলের ডগায়' },
           { skt: 'लक्ष्मीः (lakṣmīḥ)', mean: 'Prosperity, grace / লক্ষ্মী' },
@@ -1104,6 +1176,7 @@
         devanagari: 'समुद्रवसने देवि पर्वतस्तनमण्डले।\nविष्णुपत्नि नमस्तुभ्यं पादस्पर्शं क्षमस्व मे॥',
         enTranslit: 'Samudravasane devi parvatastanamaṇḍale |\nViṣṇupatni namastubhyaṃ pādasparśaṃ kṣamasva me ||',
         bnTranslit: 'সমুদ্রবসনে দেবি পর্বতস্তনমণ্ডলে।\nবিষ্ণুপত্নি নমস্তুভ্যং পাদস্পর্শং ক্ষমস্ব মে॥',
+        bnRhyme: 'সাগরবসনা পর্বতস্তনী বিষ্ণুপত্নী ধরিত্রী মা,\nপা রাখিলাম তব বুকে, করো মোরে ক্ষমা।',
         words: [
           { skt: 'समुद्रवसने (samudravasane)', mean: 'Clothed in oceans / সমুদ্রবসনা' },
           { skt: 'पर्वतस्तनमण्डले (parvatastanamaṇḍale)', mean: 'Adorned with mountains / পর্বতমালায় শোভিতা' },
@@ -1116,28 +1189,6 @@
       {
         id: 'daily-3',
         category: 'daily',
-        number: 'Mealtime Gratitude',
-        title: 'Annapūrṇe Sadāpūrṇe (Blessing Our Food)',
-        routine: 'mealtime',
-        emoji: '🍚',
-        actionPrompt: 'Join palms together ("Namaste!") over your warm plate before the first bite!',
-        soundEffect: 'chime',
-        svg: SVGS.foodVsSkill,
-        devanagari: 'अन्नपूर्णे सदापूर्णे शङ्करप्राणवल्लभे।\nज्ञानवैराग्यसिद्ध्यर्थं भिक्षां देहि च पार्वति॥',
-        enTranslit: 'Annapūrṇe sadāpūrṇe śaṅkaraprāṇavallabhe |\nJñānavairāgyasiddhyarthaṃ bhikṣāṃ dehi ca pārvati ||',
-        bnTranslit: 'অন্নপূর্ণে সদাপূর্ণে শঙ্করপ্রাণবল্লভে।\nজ্ঞানবৈরাগ্যসিদ্ধ্যর্থং ভিক্ষাং দেহি চ পার্বতি॥',
-        words: [
-          { skt: 'अन्नपूर्णे (annapūrṇe)', mean: 'Goddess of nourishment / অন্নপূর্ণা' },
-          { skt: 'सदापूर्णे (sadāpūrṇe)', mean: 'Ever-full, abundant / সর্বদা পরিপূর্ণা' },
-          { skt: 'ज्ञानसिद्ध्यर्थम् (jñānasiddhyartham)', mean: 'For the sake of wisdom / জ্ঞান লাভের জন্য' },
-          { skt: 'भिक्षां देहि (bhikṣāṃ dehi)', mean: 'Grant nourishment / অন্ন দান করো' }
-        ],
-        explanation: 'O Mother Annapurna, ever abundant source of nourishment, bless this meal so that it gives us health, strength, and clear wisdom.',
-        anecdote: 'Before eating, thank the sun, the rain clouds, the farmers, and Mama/Papa’s cooking hands that brought yummy food to the bowl!'
-      },
-      {
-        id: 'daily-4',
-        category: 'daily',
         number: 'Evening Lamp Mantra',
         title: 'Asato Mā Sadgamaya (From Darkness to Light)',
         routine: 'bedtime',
@@ -1148,6 +1199,7 @@
         devanagari: 'असतो मा सद्गमय।\nतमसो मा ज्योतिर्गमय।\nमृत्योर्मा अमृतं गमय।\nॐ शान्तिः शान्तिः शान्तिः॥',
         enTranslit: 'Asato mā sadgamaya |\nTamaso mā jyotirgamaya |\nMṛtyormā amṛtaṃ gamaya |\nOṃ śāntiḥ śāntiḥ śāntiḥ ||',
         bnTranslit: 'অসতো মা সদ্গময়।\nতমসো মা জ্যোতির্গময়।\nমৃত্যোর্মা অমৃতং গময়।\nওঁ শান্তিঃ শান্তিঃ শান্তিঃ॥',
+        bnRhyme: 'অসত্য হতে সত্যে লও, আঁধার হতে আলোয়,\nমৃত্যুর পার হতে অমৃতলোকে নিয়ে চলো।',
         words: [
           { skt: 'असतो मा सद्गमय (asato mā sadgamaya)', mean: 'Lead me from untruth to truth / অসৎ থেকে সত্যে নিয়ে চলো' },
           { skt: 'तमसो मा ज्योतिर्गमय (tamaso mā jyotirgamaya)', mean: 'From darkness to light / অন্ধকার থেকে আলোয় নিয়ে চলো' },
@@ -1158,7 +1210,7 @@
         anecdote: 'Chant this at dusk when turning on lights or lighting an evening lamp—showing how one tiny flame chases away a whole room of darkness!'
       },
       {
-        id: 'daily-5',
+        id: 'daily-4',
         category: 'daily',
         number: 'Universal Peace Prayer',
         title: 'Sarve Bhavantu Sukhinaḥ (May Everyone Be Happy)',
@@ -1170,6 +1222,7 @@
         devanagari: 'सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः।\nसर्वे भद्राणि पश्यन्तु मा कश्चिद् दुःखभाग्भवेत्॥',
         enTranslit: 'Sarve bhavantu sukhinaḥ sarve santu nirāmayāḥ |\nSarve bhadrāṇi paśyantu mā kaścid duḥkhabhāgbhavet ||',
         bnTranslit: 'সর্বে ভবন্তু সুখিনঃ সর্বে সন্তু নিরাময়াঃ।\nসর্বে ভদ্রাণি পশ্যন্তু মা কশ্চিদ্ দুঃখভাগ্ভবেৎ॥',
+        bnRhyme: 'সকলে হোক সুখী ধরায়, নিরাময় হোক সবে,\nসবার ভালো হোক জগতে, দুঃখ না থাক ভবে।',
         words: [
           { skt: 'सर्वे भवन्तु सुखिनः (sarve bhavantu sukhinaḥ)', mean: 'May all be happy / সকলে সুখী হোক' },
           { skt: 'निरामयाः (nirāmayāḥ)', mean: 'Free from illness / নীরোগ বা সুস্থ হোক' },
@@ -1179,13 +1232,36 @@
         explanation: 'May every living being everywhere be happy and healthy; may everyone experience goodness, and may no one suffer sorrow.',
         anecdote: 'At bedtime, name everyone he loves—Mama, Papa, Grandma, the neighborhood puppy, the birds outside—and wish them all "Sarve Bhavantu Sukhinaḥ!"'
       },
+      {
+        id: 'daily-5',
+        category: 'daily',
+        number: 'One World Family Mantra',
+        title: 'Vasudhaiva Kuṭumbakam (The Whole World Is One Family)',
+        routine: 'bedtime',
+        emoji: '🌏',
+        actionPrompt: 'Spread both arms in a big circle to hug the whole wide world!',
+        soundEffect: 'chime',
+        svg: SVGS.worldFamily,
+        devanagari: 'अयं निजः परो वेति गणना लघुचेतसाम्।\nउदारचरितानां तु वसुधैव कुटुम्बकम्॥',
+        enTranslit: 'Ayaṃ nijaḥ paro veti gaṇanā laghucetasām |\nUdāracaritānāṃ tu vasudhaiva kuṭumbakam ||',
+        bnTranslit: 'অয়ং নিজঃ পরো বেতি গণনা লঘুচেতসাম্।\nউদারচরিতানাং তু বসুধৈব কুটুম্বকম্॥',
+        bnRhyme: 'আপন-পর হিসাব কষে ছোট মনের জনা,\nউদার চিত্তে সারা জগৎ একই পরিবার জানা।',
+        words: [
+          { skt: 'अयं निजः परो वा (ayaṃ nijaḥ paro vā)', mean: '"This one is mine, that one is a stranger" / এ আপন, ও পর' },
+          { skt: 'लघुचेतसाम् (laghucetasām)', mean: 'Of narrow-minded people / সংকীর্ণ মনের মানুষদের' },
+          { skt: 'उदारचरितानाम् (udāracaritānām)', mean: 'Of large-hearted people / উদার হৃদয়ের মানুষদের' },
+          { skt: 'वसुधैव कुटुम्बकम् (vasudhaiva kuṭumbakam)', mean: 'The entire Earth is one family / সারা পৃথিবীই এক পরিবার' }
+        ],
+        explanation: 'From the Mahā Upaniṣad: Only small minds divide people into "mine" and "strangers." For generous, loving hearts, the entire Earth is one single family.',
+        anecdote: 'Look at a globe or picture of Earth together: children in India, Japan, Africa, and everywhere under the same sun and moon are all brothers and sisters!'
+      },
 
       // ==================== PANCHATANTRA & EPIC MINI-STORIES ====================
       {
         id: 'story-1',
         category: 'stories',
         number: 'Panchatantra Tale 1',
-        title: 'The Doves Who Flew Together (Unity Is Strength)',
+        title: 'The Hunter & The Doves (Unity Is Strength)',
         routine: 'playtime',
         emoji: '🕊️',
         actionPrompt: 'Flap your wings together with Mama & Papa—1, 2, 3, UP we fly!',
@@ -1194,6 +1270,7 @@
         devanagari: 'अल्पानामपि वस्तूनां संहतिः कार्यसाधिका।\nतृणैर्गुणत्वमापन्नैर्बध्यन्ते मत्तदन्तिनः॥',
         enTranslit: 'Alpānāmapi vastūnāṃ saṃhatiḥ kāryasādhikā |\nTṛṇairguṇatvamāpannairbadhyante mattadantinaḥ ||',
         bnTranslit: 'অল্পানামপি বস্তূনাং সংহতিঃ কার্যসাধিকা।\nতৃণৈর্গুণত্বমাপন্নৈর্বধ্যন্তে মত্তদন্তিনঃ॥',
+        bnRhyme: 'ছোট ছোট জিনিসও মিলে বড় কাজ হয় সাধন,\nঘাসের দড়িতে বাঁধা পড়ে মত্ত হাতির চরণ।',
         words: [
           { skt: 'अल्पानाम् अपि (alpānām api)', mean: 'Even of small things / ছোট ছোট জিনিসেরও' },
           { skt: 'संहतिः (saṃhatiḥ)', mean: 'Unity, togetherness / একতা বা সংহতি' },
@@ -1206,6 +1283,51 @@
       {
         id: 'story-2',
         category: 'stories',
+        number: 'Epic Character Story 1',
+        title: 'Ganesha’s World Tour (Love for Parents)',
+        routine: 'bedtime',
+        emoji: '🐘',
+        actionPrompt: 'Walk in a happy circle around Mama and Papa and give them a big hug!',
+        soundEffect: 'warm',
+        svg: SVGS.ganeshaParents,
+        devanagari: 'माता पिता गुरुर्देवः सर्वतीर्थमयाः स्मृताः।\nतस्मात् सर्वप्रयत्नेन पूजयेत् पितरौ सदा॥',
+        enTranslit: 'Mātā pitā gururdevaḥ sarvatīrthamayāḥ smṛtāḥ |\nTasmāt sarvaprayatnena pūjayet pitarau sadā ||',
+        bnTranslit: 'মাতা পিতা গুরুর্দেবঃ সর্বতীর্থময়াঃ স্মৃতাঃ।\nতস্মাৎ সর্বপ্রযত্নেন পূজয়েৎ পিতরৌ সদা॥',
+        bnRhyme: 'মা-বাবা আর গুরুদেবই সকল তীর্থের সার,\nভক্তিভরে পূজো তাঁদের—জগৎ জয়ের দ্বার।',
+        words: [
+          { skt: 'माता पिता (mātā pitā)', mean: 'Mother and Father / মা ও বাবা' },
+          { skt: 'सर्वतीर्थमयाः (sarvatīrthamayāḥ)', mean: 'Containing all sacred places / সকল তীর্থের সমান' },
+          { skt: 'पितरौ (pitarau)', mean: 'Parents / পিতামাতা' }
+        ],
+        explanation: 'Mother and Father embody all sacred journeys and blessings in the world. Loving and honoring them brings the highest wisdom.',
+        anecdote: 'Story: Kartikeya hopped on his fast peacock to race around the whole wide world, while little Ganesha calmly walked in a circle around his Mama (Parvati) and Papa (Shiva), saying, "You are my whole world!"'
+      },
+      {
+        id: 'story-3',
+        category: 'stories',
+        number: 'Epic Character Story 2',
+        title: 'Little Hanuman & The Big Ripe Mango Sun',
+        routine: 'playtime',
+        emoji: '🌞',
+        actionPrompt: 'Take a giant superhero leap toward the sky like Baby Hanuman!',
+        soundEffect: 'sparkle',
+        svg: SVGS.hanumanSun,
+        devanagari: 'मनोजवं मारुततुल्यवेगं जितेन्द्रियं बुद्धिमतां वरिष्ठम्।\nवातात्मजं वानरयूथमुख्यं श्रीरामदूतं शरणं प्रपद्ये॥',
+        enTranslit: 'Manojavaṃ mārutatulyavegaṃ jitendriyaṃ buddhimatāṃ variṣṭham |\nVātātmajaṃ vānarayūthamukhyaṃ śrīrāmadūtaṃ śaraṇaṃ prapadye ||',
+        bnTranslit: 'মনোজবং মারুততুল্যবেগং জিতেন্দ্রিয়ং বুদ্ধিমতাং বরিষ্ঠম্।\nবাতাত্মজং বানরযূথমুখ্যং শ্রীরামদূতং শরণং প্রপদ্যে॥',
+        bnRhyme: 'মনের মতো দ্রুতগতি, বাতাস সম বেগ,\nবুদ্ধিমানের শ্রেষ্ঠ যিনি, ভয়-ডরহীন আবেগ।',
+        words: [
+          { skt: 'मनोजवम् (manojavam)', mean: 'Swift as thought / মনের মতো দ্রুতগতি' },
+          { skt: 'मारुततुल्यवेगम् (mārutatulyavegam)', mean: 'Fast as the wind / বাতাসের মতো বেগবান' },
+          { skt: 'बुद्धिमतां वरिष्ठम् (buddhimatāṃ variṣṭham)', mean: 'Wisest among the wise / বুদ্ধিমানদের শ্রেষ্ঠ' },
+          { skt: 'वातात्मजम् (vātātmajam)', mean: 'Son of the Wind (Hanuman) / পবনপুত্র হনুমান' }
+        ],
+        explanation: 'Saluting Hanuman—who is as swift as thought, as strong as the wind, yet humble, wise, and devoted to serving others.',
+        anecdote: 'Story: When baby Hanuman woke up hungry, he saw the bright golden morning sun rising in the sky and thought, "Ooh, a giant yummy mango!" He leaped right into the clouds—showing endless curiosity and courage!'
+      },
+      {
+        id: 'story-4',
+        category: 'stories',
         number: 'Panchatantra Tale 2',
         title: 'The Clever Monkey & The Crocodile',
         routine: 'playtime',
@@ -1216,33 +1338,13 @@
         devanagari: 'प्रत्युत्पन्नमतिः यस्तु स नरो न विनश्यति।\nबुद्धिर्यस्य बलं तस्य निर्बुद्धेस्तु कुतो बलम्॥',
         enTranslit: 'Pratyutpannamatiḥ yastu sa naro na vinaśyati |\nBuddhiryasya balaṃ tasya nirbuddhestu kuto balam ||',
         bnTranslit: 'প্রত্যুৎপন্নমতিঃ যস্তু স নরো ন বিনশ্যতি।\nবুদ্ধির্যস্য বলং তস্য নির্বুদ্ধেস্তু কুতো বলম্॥',
+        bnRhyme: 'বিপদ এলে শান্ত মনে বুদ্ধি খাটায় যেই,\nবুদ্ধিই হলো আসল শক্তি, তার কোনো ভয় নেই।',
         words: [
           { skt: 'प्रत्युत्पन्नमतिः (pratyutpannamatiḥ)', mean: 'Quick-witted, calm thinking / উপস্থিত বুদ্ধিসম্পন্ন' },
           { skt: 'बुद्धिर्यस्य बलं तस्य (buddhiryasya balaṃ tasya)', mean: 'Whose wisdom, his strength / যার বুদ্ধি আছে তারই বল আছে' }
         ],
         explanation: 'A person with calm, quick thinking overcomes any tricky situation. True strength comes from a peaceful, clever mind rather than big muscles alone.',
         anecdote: 'Story: A crocodile gave his monkey friend a ride across the river, then admitted he wanted the monkey’s sweet heart! Staying calm, the monkey said, "Oh silly friend, I left my heart hanging back on the jamun tree! Swim back so I can fetch it!" Once on shore, the monkey hopped right up the tree!'
-      },
-      {
-        id: 'story-3',
-        category: 'stories',
-        number: 'Epic Character Story',
-        title: 'Little Ganesha Circles His Parents',
-        routine: 'bedtime',
-        emoji: '🐘',
-        actionPrompt: 'Walk in a happy circle around Mama and Papa and give them a big hug!',
-        soundEffect: 'warm',
-        svg: SVGS.ganeshaParents,
-        devanagari: 'माता पिता गुरुर्देवः सर्वतीर्थमयाः स्मृताः।\nतस्मात् सर्वप्रयत्नेन पूजयेत् पितरौ सदा॥',
-        enTranslit: 'Mātā pitā gururdevaḥ sarvatīrthamayāḥ smṛtāḥ |\nTasmāt sarvaprayatnena pūjayet pitarau sadā ||',
-        bnTranslit: 'মাতা পিতা গুরুর্দেবঃ সর্বতীর্থময়াঃ স্মৃতাঃ।\nতস্মাৎ সর্বপ্রযত্নেন পূজয়েৎ পিতরৌ সদা॥',
-        words: [
-          { skt: 'माता पिता (mātā pitā)', mean: 'Mother and Father / মা ও বাবা' },
-          { skt: 'सर्वतीर्थमयाः (sarvatīrthamayāḥ)', mean: 'Containing all sacred places / সকল তীর্থের সমান' },
-          { skt: 'पितरौ (pitarau)', mean: 'Parents / পিতামাতা' }
-        ],
-        explanation: 'Mother and Father embody all sacred journeys and blessings in the world. Loving and honoring them brings the highest wisdom.',
-        anecdote: 'Story: Kartikeya hopped on his fast peacock to race around the whole wide world, while little Ganesha calmly walked in a circle around his Mama (Parvati) and Papa (Shiva), saying, "You are my whole world!"'
       },
 
       // ==================== BENGALI GEMS (বাংলা মণিমাণিক্য) ====================
@@ -1259,6 +1361,7 @@
         devanagari: 'তালগাছ এক পায়ে দাঁড়িয়ে\nসব গাছ ছাড়িয়ে\nউঁকি মারে আকাশে।\nমনে সাধ কালো মেঘ ফুঁড়ে যায়,\nএকেবারে উড়ে যায়—\nকোথা পাবে পাখা সে?',
         enTranslit: 'Tālgāch ek pāye dāṅṛiye,\nSab gāch chāṛiye\nUṅki māre ākāśe |\nMane sādh kālo megh phuṅṛe jāy,\nEkebāre uṛe jāy—\nKothā pābe pākhā se?',
         bnTranslit: 'তালগাছ এক পায়ে দাঁড়িয়ে, সব গাছ ছাড়িয়ে উঁকি মারে আকাশে। (রবীন্দ্রনাথ ঠাকুর)',
+        bnRhyme: 'তালগাছ এক পায়ে দাঁড়িয়ে, সব গাছ ছাড়িয়ে উঁকি মারে আকাশে—\nহাওয়ায় পাতা কাঁপে যেন ডানা মেলে উড়তে চায়, তবু ফিরে আসে মায়ের কোলে!',
         words: [
           { skt: 'তালগাছ (Tālgāch)', mean: 'Palm tree' },
           { skt: 'এক পায়ে দাঁড়িয়ে (ek pāye dāṅṛiye)', mean: 'Standing on one foot' },
@@ -1281,13 +1384,14 @@
         devanagari: 'কাঠবিড়ালি! কাঠবিড়ালি! পেয়ারা তুমি খাও?\nগুড়-মুড়ি খাও? দুধ-ভাত খাও? বাতাবি নেবু? লাউ?\nবেড়াল-বাচ্চা? কুকুর-ছানা? তাও—\nডাইনি তুমি হোঁৎকা পেটুক,\nখাও একা পাও যেথায় যেটুক!',
         enTranslit: 'Kāṭhbiṛāli! Kāṭhbiṛāli! Peyārā tumi khāo?\nGuṛ-muṛi khāo? Dudh-bhāt khāo? Bātābi nebu? Lāu?\nBeṛāl-bāccā? Kukur-chānā? Tāo—\nḌāini tumi hoṅtkā peṭuk,\nKhāo ekā pāo jethāy jeṭuk!',
         bnTranslit: 'কাঠবিড়ালি! কাঠবিড়ালি! পেয়ারা তুমি খাও? (কাজী নজরুল ইসলাম)',
+        bnRhyme: 'কাঠবিড়ালি পেয়ারা খায়, গুড়-মুড়ি আর দুধ-ভাত চায়,\nএকা একা না খেয়ে ভাই, মিলেমিশে খাওয়া চাই!',
         words: [
           { skt: 'কাঠবিড়ালি (Kāṭhbiṛāli)', mean: 'Squirrel' },
           { skt: 'পেয়ারা (Peyārā)', mean: 'Guava' },
           { skt: 'দুধ-ভাত (Dudh-bhāt)', mean: 'Milk and rice' },
           { skt: 'কুকুর-ছানা (Kukur-chānā)', mean: 'Little puppy' }
         ],
-        explanation: 'Kazi Nazrul Islam’s playful, bouncy dialogue where a little child chatters with a cheeky squirrel eating guavas in the garden, asking if she shares her snacks!',
+        explanation: 'Kazi Nazrul Islam’s playful, bouncy dialogue where a little child chatters with a cheeky squirrel eating guavas in the garden, teasing her for not sharing her snacks!',
         anecdote: 'Recite this during snack time! Ask your son in the same bouncy rhythm if he wants guavas, milk-rice, or berries—and remind him to share one bite with Mama/Papa!'
       },
       {
@@ -1303,6 +1407,7 @@
         devanagari: 'ভোর হলো দোর খোলো খুকুমণি ওঠ রে!\nঐ ডাকে জুঁই-শাখে ফুল-খুকি ছোট রে!\nখুকুমণি ওঠ রে!\nরবি মামা দেয় হামা গায়ে রাঙা জামা ঐ,\nদারোয়ান গায় গান শোনো ওই, “রামো হৈ!”',
         enTranslit: 'Bhor holo dor kholo khukumaṇi oṭho re!\nOi ḍāke juṅi-śākhe phul-khuki choṭo re!\nKhukumaṇi oṭho re!\nRabi māmā dey hāmā gāye rāṅgā jāmā oi...',
         bnTranslit: 'ভোর হলো দোর খোলো খুকুমণি ওঠ রে! (কাজী নজরুল ইসলাম)',
+        bnRhyme: 'ভোর হলো দোর খোলো, খুকুমণি ওঠ রে,\nরাঙা জামা গায়ে দিয়ে রবি মামা ছোটে রে!',
         words: [
           { skt: 'ভোর হলো (Bhor holo)', mean: 'Dawn has arrived' },
           { skt: 'দোর খোলো (dor kholo)', mean: 'Open the door' },
@@ -1325,6 +1430,7 @@
         devanagari: 'আনন্দধারা বহিছে ভুবনে,\nদিনরজনী কত অমৃতরস উথলি যায় অনন্ত গগনে।\nপান করে রবি শশী অঞ্জলি ভরিয়া—\nসদা দীপ্ত রহে অক্ষয় জ্যোতি—\nনিত্য পূর্ণ ধরা জীবনে কিরণে॥',
         enTranslit: 'Ānandadhārā bahiche bhubane,\nDinarajanī kata amṛtarasa uthali jāy ananta gagane |\nPān kare rabi śaśī añjali bhariyā—\nSadā dīpta rahe akṣaya jyoti—\nNitya pūrṇa dharā jībane kiraṇe ||',
         bnTranslit: 'আনন্দধারা বহিছে ভুবনে, দিনরজনী কত অমৃতরস উথলি যায় অনন্ত গগনে। (রবীন্দ্রনাথ ঠাকুর)',
+        bnRhyme: 'আনন্দধারা বইছে ভুবনে দিনরাত অবিরাম,\nরবি-শশী পান করে সেই আলোর অমৃতধাম।',
         words: [
           { skt: 'আনন্দধারা (Ānandadhārā)', mean: 'Stream of pure joy' },
           { skt: 'বহিছে ভুবনে (bahiche bhubane)', mean: 'Flows across the universe' },
@@ -1344,7 +1450,7 @@
       activeCategory: 'home',
       searchQuery: '',
       routineFilter: null,
-      favorites: JSON.parse(localStorage.getItem('wisdom_favorites') || '["vidya-1", "loka-0", "subh-3", "daily-1"]'),
+      favorites: JSON.parse(localStorage.getItem('wisdom_favorites') || '["vidya-1", "vidya-2", "loka-0", "subh-3", "daily-1"]'),
       starsEarned: parseInt(localStorage.getItem('wisdom_stars') || '1', 10),
       modalItemId: null,
       beatPlaying: false,
@@ -1450,7 +1556,6 @@
             osc.connect(gain);
             gain.connect(ctx.destination);
             osc.type = 'sine';
-            // Accent beat 1 (higher tabla-like tone), softer beats 2,3,4
             osc.frequency.setValueAtTime(step % 4 === 0 ? 330 : 220, now);
             gain.gain.setValueAtTime(step % 4 === 0 ? 0.14 : 0.07, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
@@ -1528,11 +1633,11 @@
       if (mode === 'toddler') {
         btnT.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-saffron text-white shadow';
         btnP.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-indigoDeep/70 hover:text-indigoDeep';
-        showToast('🧸 Toddler Play Mode: Big pictures, actions & stories!', '🧸');
+        showToast('🧸 Toddler Play Mode: Rhyming Bangla, actions & stories!', '🧸');
       } else {
         btnP.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-indigoDeep text-white shadow';
         btnT.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-indigoDeep/70 hover:text-indigoDeep';
-        showToast('📖 Parent Study Mode: Scripts, word meanings & notes!', '📖');
+        showToast('📖 Parent Study Mode: Full scripts, rhyming Bangla & word meanings!', '📖');
       }
       renderCurrentView();
       if (state.modalItemId) renderModalContent(state.modalItemId);
@@ -1600,6 +1705,7 @@
           item.title.toLowerCase().includes(state.searchQuery) ||
           item.enTranslit.toLowerCase().includes(state.searchQuery) ||
           item.bnTranslit.toLowerCase().includes(state.searchQuery) ||
+          (item.bnRhyme && item.bnRhyme.toLowerCase().includes(state.searchQuery)) ||
           item.devanagari.toLowerCase().includes(state.searchQuery) ||
           item.explanation.toLowerCase().includes(state.searchQuery) ||
           item.anecdote.toLowerCase().includes(state.searchQuery)
@@ -1685,9 +1791,10 @@
       const banner = document.getElementById('elementBanner');
       banner.innerHTML = `
         <span class="text-3xl shrink-0">${el.emoji}</span>
-        <div>
-          <div class="font-bold text-indigoDeep">${el.name} — ${el.english}</div>
-          <div class="text-indigoDeep/85 mt-0.5">${el.prompt}</div>
+        <div class="space-y-1">
+          <div class="font-bold text-indigoDeep">${el.name} — ${el.english} <span class="font-dev text-xs text-saffron ml-1">(${el.sktLine})</span></div>
+          <div class="font-ben text-sm font-bold text-lotus">🎵 ${el.bnRhyme}</div>
+          <div class="text-indigoDeep/85 text-xs sm:text-sm">🤸 ${el.prompt}</div>
         </div>
       `;
     }
@@ -1784,17 +1891,36 @@
                   </h3>
                 </div>
 
-                <!-- Action Prompt Pill (Always prominent in Toddler mode) -->
+                <!-- Action Prompt Pill -->
                 <div class="p-3 rounded-2xl bg-mintSoft border border-peacock/30 text-xs sm:text-sm font-bold text-indigoDeep flex items-center gap-2.5">
                   <span class="text-xl shrink-0">🤸</span>
                   <span>${item.actionPrompt}</span>
                 </div>
 
-                <!-- Verses Display -->
-                <div class="p-3.5 rounded-2xl bg-cream border border-marigold/30 space-y-2">
-                  <p class="font-dev text-base sm:text-lg font-bold text-indigoDeep whitespace-pre-line">${item.devanagari}</p>
-                  <p class="text-xs sm:text-sm font-bold text-saffron whitespace-pre-line">${item.enTranslit}</p>
-                  ${!isToddler ? `<p class="font-ben text-xs sm:text-sm font-semibold text-indigoDeep/85 whitespace-pre-line pt-1 border-t border-marigold/20">${item.bnTranslit}</p>` : ''}
+                <!-- Verses Display: Devanagari -> English -> Bengali Transliteration -> Rhyming Bengali Meaning -->
+                <div class="p-3.5 rounded-2xl bg-cream border border-marigold/30 space-y-2.5">
+                  <div>
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-indigoDeep/45">Devanagari / মূল পাঠ</div>
+                    <p class="font-dev text-base sm:text-lg font-bold text-indigoDeep whitespace-pre-line">${item.devanagari}</p>
+                  </div>
+
+                  <div class="pt-1.5 border-t border-marigold/20">
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-saffron">English Transliteration</div>
+                    <p class="text-xs sm:text-sm font-bold text-indigoDeep/90 whitespace-pre-line">${item.enTranslit}</p>
+                  </div>
+
+                  <div class="pt-1.5 border-t border-marigold/20">
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-peacock">বাংলা উচ্চারণ (Bengali Transliteration)</div>
+                    <p class="font-ben text-xs sm:text-sm font-semibold text-indigoDeep/90 whitespace-pre-line">${item.bnTranslit}</p>
+                  </div>
+
+                  <!-- Highlighted Rhyming Bengali Meaning (Visible in BOTH Toddler & Parent modes) -->
+                  <div class="p-3 rounded-xl bg-gradient-to-r from-lavenderSoft/80 to-peachSoft/80 border border-lotus/30">
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-lotus flex items-center gap-1 mb-0.5">
+                      <span>🎵</span> <span>বাংলা ছন্দময় অর্থ (Rhyming Bengali Meaning)</span>
+                    </div>
+                    <p class="font-ben text-sm sm:text-base font-bold text-indigoDeep whitespace-pre-line leading-relaxed">${item.bnRhyme}</p>
+                  </div>
                 </div>
 
                 <!-- Toddler Anecdote vs Parent Study Details -->
@@ -1931,19 +2057,25 @@
           </div>
         </div>
 
-        <!-- Devanagari, English & Bengali Transliterations -->
-        <div class="p-5 rounded-3xl bg-white border-2 border-marigold/40 space-y-3 shadow-sm">
+        <!-- Devanagari, English, Bengali Transliterations & Rhyming Bengali Meaning -->
+        <div class="p-5 rounded-3xl bg-white border-2 border-marigold/40 space-y-3.5 shadow-sm">
           <div>
             <div class="text-xs font-bold uppercase text-indigoDeep/50 mb-1">Devanagari / মূল পাঠ</div>
             <p class="font-dev text-xl sm:text-2xl font-bold text-indigoDeep whitespace-pre-line">${item.devanagari}</p>
           </div>
-          <div class="pt-2 border-t border-marigold/20">
+          <div class="pt-2.5 border-t border-marigold/20">
             <div class="text-xs font-bold uppercase text-saffron mb-1">English Transliteration</div>
             <p class="text-sm sm:text-base font-bold text-indigoDeep/90 whitespace-pre-line">${item.enTranslit}</p>
           </div>
-          <div class="pt-2 border-t border-marigold/20">
+          <div class="pt-2.5 border-t border-marigold/20">
             <div class="text-xs font-bold uppercase text-peacock mb-1">বাংলা উচ্চারণ (Bengali Transliteration)</div>
             <p class="font-ben text-base sm:text-lg font-semibold text-indigoDeep/90 whitespace-pre-line">${item.bnTranslit}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-gradient-to-r from-lavenderSoft to-peachSoft border-2 border-lotus/30">
+            <div class="text-xs font-extrabold uppercase text-lotus mb-1 flex items-center gap-1.5">
+              <span>🎵</span> <span>বাংলা ছন্দময় অর্থ (Line-by-Line Rhyming Bengali Meaning)</span>
+            </div>
+            <p class="font-ben text-base sm:text-xl font-bold text-indigoDeep whitespace-pre-line leading-relaxed">${item.bnRhyme}</p>
           </div>
         </div>
 
