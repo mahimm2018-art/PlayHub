@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tapestry of Wisdom | Parent & Toddler Recitation & Story Web</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito for playful kid-friendly UI, Noto Serif Devanagari & Bengali for crisp scripts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFFDF7',
+            parchment: '#FFF8EB',
+            saffron: '#FF9F1C',
+            marigold: '#FFBF69',
+            lotus: '#FF6B8B',
+            peacock: '#2EC4B6',
+            indigoDeep: '#2B2D42',
+            lavenderSoft: '#F3E8FF',
+            mintSoft: '#E6F9F6',
+            peachSoft: '#FFF0E5'
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+            devanagari: ['"Noto Serif Devanagari"', 'serif'],
+            bengali: ['"Noto Serif Bengali"', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FFFDF7;
+      color: #2B2D42;
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .font-dev {
+      font-family: 'Noto Serif Devanagari', serif;
+      line-height: 1.85;
+    }
+    .font-ben {
+      font-family: 'Noto Serif Bengali', serif;
+      line-height: 1.8;
+    }
+    /* Custom scrollbar for category pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Playful floating & bounce animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+    @keyframes pulseBeat {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 159, 28, 0.5); }
+      50% { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(255, 159, 28, 0); }
+    }
+    .beat-active {
+      animation: pulseBeat 0.75s infinite;
+    }
+    @keyframes popUp {
+      0% { transform: scale(0.7) translateY(0); opacity: 1; }
+      100% { transform: scale(1.5) translateY(-90px); opacity: 0; }
+    }
+    .emoji-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 2.2rem;
+      animation: popUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .card-shadow {
+      box-shadow: 0 10px 25px -5px rgba(43, 45, 66, 0.06), 0 4px 10px -3px rgba(255, 159, 28, 0.08);
+    }
+    .card-shadow:hover {
+      box-shadow: 0 18px 35px -8px rgba(43, 45, 66, 0.12), 0 6px 15px -3px rgba(255, 159, 28, 0.15);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Playful Top Header -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b-2 border-marigold/30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-2.5 cursor-pointer" onclick="selectCategory('home')">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-saffron to-lotus flex items-center justify-center text-white text-2xl shadow-md animate-float">
+            🪷
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold text-indigoDeep tracking-tight leading-none">
+              Tapestry of Wisdom
+            </h1>
+            <p class="text-xs sm:text-sm text-indigoDeep/70 font-semibold">
+              বিদ্যা ও গল্পের ঝুলি • Parent & Toddler Web
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Mode Toggle & Rhythm Tools -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <!-- Dual Mode Switcher -->
+          <div class="bg-parchment p-1 rounded-2xl border-2 border-marigold/40 flex items-center shadow-inner">
+            <button id="btnToddlerMode" onclick="setMode('toddler')"
+              class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-saffron text-white shadow">
+              <span>🧸</span> <span>Toddler Play</span>
+            </button>
+            <button id="btnParentMode" onclick="setMode('parent')"
+              class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-indigoDeep/70 hover:text-indigoDeep">
+              <span>📖</span> <span>Parent Study</span>
+            </button>
+          </div>
+
+          <!-- Chant Rhythm Beat Button -->
+          <button id="btnBeat" onclick="toggleRhythmBeat()"
+            title="Play gentle chanting rhythm beat"
+            class="px-3 py-2 rounded-2xl bg-mintSoft border-2 border-peacock/40 text-indigoDeep font-bold text-xs sm:text-sm flex items-center gap-1.5 hover:bg-peacock hover:text-white transition-all">
+            <span id="beatIcon">🥁</span>
+            <span class="hidden md:inline">Chant Beat</span>
+          </button>
+
+          <!-- Basket / Favorites Button -->
+          <button onclick="selectCategory('basket')"
+            class="px-3 py-2 rounded-2xl bg-peachSoft border-2 border-lotus/40 text-indigoDeep font-bold text-xs sm:text-sm flex items-center gap-1.5 hover:bg-lotus hover:text-white transition-all">
+            <span>🧺</span>
+            <span class="hidden sm:inline">Basket</span>
+            <span id="basketCount" class="bg-lotus text-white text-xs px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Navigation Pills -->
+      <nav class="mt-3 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryNav">
+        <!-- Populated dynamically -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
+
+    <!-- Search & Quick Filter Bar (Visible on non-home tabs or when searching) -->
+    <div id="searchBarWrapper" class="mb-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div class="relative flex-1">
+        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-lg">🔍</span>
+        <input type="text" id="searchInput" oninput="handleSearch(this.value)"
+          placeholder="Search verses, animals (lion, bee, elephant), Bengali rhymes, morning..."
+          class="w-full pl-11 pr-10 py-3 rounded-2xl bg-white border-2 border-marigold/40 focus:border-saffron focus:outline-none text-sm sm:text-base font-semibold shadow-sm" />
+        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-indigoDeep font-bold text-lg">✕</button>
+      </div>
+      <div id="categoryHeaderBadge" class="px-4 py-2.5 rounded-2xl bg-parchment border border-marigold/40 text-sm font-bold text-indigoDeep flex items-center justify-between sm:justify-center gap-2">
+        <span id="activeCategoryTitle">🏠 Daily Routine & Hub</span>
+        <span id="activeItemCount" class="bg-saffron/20 text-indigoDeep px-2.5 py-0.5 rounded-full text-xs"></span>
+      </div>
+    </div>
+
+    <!-- Home Dashboard View -->
+    <section id="homeDashboard" class="space-y-6">
+      <!-- Welcome Hero Banner -->
+      <div class="rounded-3xl bg-gradient-to-r from-peachSoft via-parchment to-mintSoft border-2 border-marigold/40 p-5 sm:p-8 card-shadow relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+          <div class="lg:col-span-2 space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 text-saffron font-bold text-xs sm:text-sm shadow-sm">
+              <span>✨</span> <span>Samskara & Wonder for Little Ears</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-bold text-indigoDeep leading-tight">
+              Sing, Play & Plant Timeless Seeds Together! 🌱
+            </h2>
+            <p class="text-sm sm:text-base text-indigoDeep/80 leading-relaxed">
+              At age two, children absorb melody, rhythm, and warmth long before literal definitions. Tap any time of day below or switch between <strong>🧸 Toddler Play</strong> and <strong>📖 Parent Study</strong> modes to explore Sanskrit shlokas, Bengali rhymes, and Panchatantra stories.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-2.5">
+              <button onclick="openRandomStory()" class="px-5 py-3 rounded-2xl bg-saffron hover:bg-orange-500 text-white font-bold text-sm sm:text-base shadow-md transition-transform active:scale-95 flex items-center gap-2">
+                <span>🎲</span> <span>Surprise Verse & Story!</span>
+              </button>
+              <button onclick="selectCategory('vidya')" class="px-5 py-3 rounded-2xl bg-white hover:bg-parchment text-indigoDeep border-2 border-marigold/50 font-bold text-sm sm:text-base shadow-sm transition-transform active:scale-95 flex items-center gap-2">
+                <span>📚</span> <span>Start with Vidyā (9 Shlokas)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Daily Star Tracker Widget -->
+          <div class="bg-white/95 rounded-3xl p-5 border-2 border-marigold/50 shadow-md text-center space-y-3">
+            <h3 class="text-lg font-bold text-indigoDeep flex items-center justify-center gap-2">
+              <span>⭐</span> <span>Today's Recitation Stars</span>
+            </h3>
+            <p class="text-xs text-indigoDeep/70 font-semibold">Tap a star every time you chant a verse together!</p>
+            <div id="starTrackerRow" class="flex justify-center gap-2 py-2">
+              <!-- 5 interactive stars rendered by JS -->
+            </div>
+            <p id="starMessage" class="text-xs font-bold text-peacock">Tap a star to celebrate! 🎉</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Time of Day Routine Launchers -->
+      <div>
+        <h3 class="text-xl font-bold text-indigoDeep mb-3 flex items-center gap-2">
+          <span>🕰️</span> <span>Weave Into Your Day (Tap a Routine)</span>
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <button onclick="filterByRoutine('morning')" class="text-left p-5 rounded-3xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 transition-all card-shadow group">
+            <div class="text-4xl mb-2 group-hover:scale-110 transition-transform">🌅</div>
+            <h4 class="font-bold text-lg text-indigoDeep">Morning Wake-Up</h4>
+            <p class="text-xs text-indigoDeep/75 mt-1">Palms gratitude (Karāgre), Mother Earth, & Prabhati song</p>
+          </button>
+
+          <button onclick="filterByRoutine('mealtime')" class="text-left p-5 rounded-3xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 transition-all card-shadow group">
+            <div class="text-4xl mb-2 group-hover:scale-110 transition-transform">🥣</div>
+            <h4 class="font-bold text-lg text-indigoDeep">Mealtime & Sharing</h4>
+            <p class="text-xs text-indigoDeep/75 mt-1">Food prayer (Brahmarpanam), Annadānam, & Squirrel rhyme</p>
+          </button>
+
+          <button onclick="filterByRoutine('playtime')" class="text-left p-5 rounded-3xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 transition-all card-shadow group">
+            <div class="text-4xl mb-2 group-hover:scale-110 transition-transform">🦁</div>
+            <h4 class="font-bold text-lg text-indigoDeep">Active Play & Animals</h4>
+            <p class="text-xs text-indigoDeep/75 mt-1">Lokahitam march, Sleeping Lion, Frog in Well, 5 Elements</p>
+          </button>
+
+          <button onclick="filterByRoutine('bedtime')" class="text-left p-5 rounded-3xl bg-purple-50 hover:bg-purple-100 border-2 border-purple-200 transition-all card-shadow group">
+            <div class="text-4xl mb-2 group-hover:scale-110 transition-transform">🌙</div>
+            <h4 class="font-bold text-lg text-indigoDeep">Lamp & Bedtime</h4>
+            <p class="text-xs text-indigoDeep/75 mt-1">Asato Mā Sadgamaya, Sarve Bhavantu, & Talgaach lullaby</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive 5 Elements (Pañca Mahābhūta) Quick Explorer -->
+      <div class="rounded-3xl bg-white border-2 border-peacock/30 p-5 sm:p-6 card-shadow">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-xl font-bold text-indigoDeep flex items-center gap-2">
+              <span>🌍</span> <span>Pañca Mahābhūta — The 5 Magic Elements Inside Us</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-indigoDeep/75">Tap each element with your toddler and touch or feel it around the room!</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-mintSoft text-peacock self-start">Interactive Touch Game</span>
+        </div>
+        <div id="elementsGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <!-- Populated by JS -->
+        </div>
+        <div id="elementBanner" class="mt-4 p-4 rounded-2xl bg-parchment border border-marigold/40 text-sm font-semibold text-indigoDeep flex items-center gap-3">
+          <span class="text-2xl">👆</span>
+          <span>Tap any of the 5 elements above to play a sensory discovery prompt with your son!</span>
+        </div>
+      </div>
+
+      <!-- Strand Overview Cards -->
+      <div>
+        <h3 class="text-xl font-bold text-indigoDeep mb-3 flex items-center gap-2">
+          <span>🕸️</span> <span>Explore All Strands of Your Wisdom Web</span>
+        </h3>
+        <div id="strandCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Cards Grid View (For Selected Category / Search Results / Basket) -->
+    <section id="cardsSection" class="hidden">
+      <div id="categoryIntroBanner" class="mb-5 p-4 sm:p-5 rounded-3xl bg-parchment border-2 border-marigold/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div>
+          <h2 id="bannerTitle" class="text-xl sm:text-2xl font-bold text-indigoDeep"></h2>
+          <p id="bannerSubtitle" class="text-xs sm:text-sm text-indigoDeep/80 mt-1"></p>
+        </div>
+        <button onclick="selectCategory('home')" class="px-4 py-2 rounded-2xl bg-white border border-marigold/50 text-xs sm:text-sm font-bold text-indigoDeep hover:bg-saffron hover:text-white transition-all shrink-0">
+          ← Back to Home Hub
+        </button>
+      </div>
+
+      <div id="emptyState" class="hidden text-center py-12 bg-white rounded-3xl border-2 border-dashed border-marigold/50">
+        <div class="text-5xl mb-3">🧺</div>
+        <h3 class="text-xl font-bold text-indigoDeep">Nothing here yet!</h3>
+        <p class="text-sm text-indigoDeep/70 mt-1 max-w-md mx-auto">Try clearing your search or tap the ❤️ heart icon on any verse card to add it to Today's Basket.</p>
+        <button onclick="clearSearch(); selectCategory('vidya')" class="mt-4 px-5 py-2.5 rounded-2xl bg-saffron text-white font-bold text-sm">
+          Explore Verses
+        </button>
+      </div>
+
+      <div id="itemsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Screen Interactive Story & Recitation Flashcard Modal -->
+  <div id="storyModal" class="fixed inset-0 z-50 hidden bg-indigoDeep/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5 overflow-y-auto">
+    <div class="bg-cream w-full max-w-3xl rounded-3xl border-4 border-marigold shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="bg-gradient-to-r from-peachSoft to-parchment px-4 sm:px-6 py-3.5 border-b-2 border-marigold/40 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span id="modalCategoryBadge" class="px-3 py-1 rounded-full bg-white text-xs font-bold text-indigoDeep shadow-sm"></span>
+          <span id="modalNumberBadge" class="text-xs font-bold text-saffron"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="modalFavBtn" onclick="toggleCurrentModalFavorite()" class="p-2 rounded-xl bg-white hover:bg-pink-50 text-lg shadow-sm transition-transform active:scale-90" title="Save to Basket">
+            🤍
+          </button>
+          <button onclick="closeModal()" class="w-9 h-9 rounded-xl bg-white hover:bg-red-50 text-indigoDeep font-bold text-lg shadow-sm flex items-center justify-center">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div id="modalBody" class="p-4 sm:p-7 overflow-y-auto space-y-5 flex-1">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Modal Footer Navigation -->
+      <div class="bg-parchment px-4 sm:px-6 py-3 border-t-2 border-marigold/30 flex items-center justify-between gap-2">
+        <button onclick="navigateModal(-1)" class="px-4 py-2.5 rounded-2xl bg-white hover:bg-saffron hover:text-white border border-marigold/50 font-bold text-xs sm:text-sm text-indigoDeep transition-all flex items-center gap-1">
+          <span>◀</span> <span>Previous</span>
+        </button>
+
+        <button onclick="celebrateWithToddler(event)" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-saffron to-lotus text-white font-bold text-xs sm:text-sm shadow-md hover:opacity-95 transition-transform active:scale-95 flex items-center gap-1.5">
+          <span>🎉</span> <span>Yay! High Five!</span>
+        </button>
+
+        <button onclick="navigateModal(1)" class="px-4 py-2.5 rounded-2xl bg-white hover:bg-saffron hover:text-white border border-marigold/50 font-bold text-xs sm:text-sm text-indigoDeep transition-all flex items-center gap-1">
+          <span>Next</span> <span>▶</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (Never using alert()) -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-indigoDeep text-white font-bold text-sm shadow-xl flex items-center gap-2 transition-all">
+    <span id="toastEmoji">✨</span>
+    <span id="toastText">Message</span>
+  </div>
+
+  <footer class="mt-10 py-6 bg-parchment border-t-2 border-marigold/30 text-center px-4">
+    <p class="text-sm font-bold text-indigoDeep">
+      🪷 Tapestry of Wisdom — Crafted for Little Hearts & Curious Minds
+    </p>
+    <p class="text-xs text-indigoDeep/65 mt-1">
+      Recite with love, smile at the stories, and watch the seeds bloom over a lifetime.
+    </p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. CUSTOM INLINE SVG ILLUSTRATIONS (Zero external URLs, always crisp)
+    // =========================================================================
+    const SVGS = {
+      mangoTree: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><rect x="88" y="65" width="24" height="55" rx="6" fill="#8D5B4C"/><path d="M40 75 Q100 15 160 75 Q130 95 100 85 Q70 95 40 75 Z" fill="#4CAF50"/><circle cx="70" cy="68" r="9" fill="#FF9F1C"/><circle cx="102" cy="58" r="10" fill="#FF9F1C"/><circle cx="132" cy="70" r="9" fill="#FF9F1C"/><ellipse cx="100" cy="122" rx="65" ry="6" fill="#E2E8F0"/></svg>`,
+      treasureBook: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><rect x="42" y="38" width="116" height="68" rx="12" fill="#FF9F1C"/><rect x="48" y="44" width="104" height="56" rx="8" fill="#FFFDF7"/><line x1="100" y1="44" x2="100" y2="100" stroke="#FFBF69" stroke-width="3"/><text x="65" y="75" font-size="22">✨</text><text x="112" y="75" font-size="22">📚</text><circle cx="100" cy="24" r="10" fill="#FFD166"/></svg>`,
+      familyShield: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><path d="M100 15 L155 38 V72 C155 98 100 118 100 118 C100 118 45 98 45 72 V38 Z" fill="#FFE5EC" stroke="#FF6B8B" stroke-width="4"/><text x="72" y="76" font-size="30">🤱</text><text x="106" y="76" font-size="28">🌱</text></svg>`,
+      kamadhenu: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="46" fill="#E6F9F6"/><text x="78" y="76" font-size="42">🐄</text><text x="45" y="45" font-size="20">✨</text><text x="140" y="45" font-size="20">🌟</text><text x="135" y="95" font-size="20">🎒</text></svg>`,
+      lockedBox: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><rect x="55" y="45" width="90" height="60" rx="12" fill="#CBD5E1"/><rect x="88" y="65" width="24" height="24" rx="6" fill="#475569"/><circle cx="100" cy="74" r="4" fill="#FFD166"/><text x="145" y="45" font-size="26">🍌</text><text x="35" y="48" font-size="24">📖</text></svg>`,
+      foodVsSkill: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="65" cy="68" r="36" fill="#FFF0E5"/><text x="48" y="78" font-size="32">🍲</text><path d="M102 68 H120" stroke="#FF9F1C" stroke-width="4" stroke-linecap="round"/><circle cx="145" cy="68" r="36" fill="#E6F9F6"/><text x="128" y="78" font-size="32">🎓</text></svg>`,
+      magicSeed: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><ellipse cx="100" cy="105" rx="60" ry="12" fill="#D4A373"/><path d="M100 102 Q100 65 78 52" stroke="#4CAF50" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M100 85 Q100 58 125 46" stroke="#4CAF50" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="100" cy="30" r="14" fill="#FFD166"/><text x="90" y="36" font-size="18">🍎</text></svg>`,
+      blockTower: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><rect x="75" y="82" width="50" height="26" rx="6" fill="#FF6B8B"/><rect x="80" y="54" width="40" height="26" rx="6" fill="#2EC4B6"/><rect x="85" y="28" width="30" height="24" rx="6" fill="#FF9F1C"/><text x="135" y="45" font-size="24">👏</text><text x="45" y="45" font-size="24">⭐</text></svg>`,
+      sageAndKing: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="65" cy="68" r="36" fill="#FEF3C7"/><text x="47" y="78" font-size="32">👑</text><circle cx="138" cy="68" r="36" fill="#F3E8FF"/><text x="120" y="78" font-size="32">🧘</text></svg>`,
+      helpingHands: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="48" fill="#FFF0E5"/><text x="76" y="78" font-size="44">🌍</text><text x="38" y="85" font-size="26">🤝</text><text x="138" y="85" font-size="26">💛</text></svg>`,
+      busyBee: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="46" fill="#FEF9C3"/><text x="76" y="78" font-size="44">🐝</text><text x="132" y="48" font-size="22">🌻</text><text x="46" y="88" font-size="22">🍯</text></svg>`,
+      swiftAction: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="46" fill="#E0F2FE"/><text x="76" y="78" font-size="44">🏃</text><text x="132" y="52" font-size="22">🖍️</text><text x="45" y="52" font-size="22">⚡</text></svg>`,
+      oceanMountain: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><polygon points="60,95 100,32 140,95" fill="#94A3B8"/><polygon points="88,50 100,32 112,50" fill="#FFFFFF"/><path d="M30 98 Q65 86 100 98 T170 98 V115 H30 Z" fill="#2EC4B6"/><text x="42" y="84" font-size="22">🏊</text></svg>`,
+      flashlightForest: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><rect x="30" y="25" width="140" height="85" rx="18" fill="#1E293B"/><polygon points="75,68 155,40 155,96" fill="#FEF08A" opacity="0.85"/><text x="44" y="76" font-size="26">🔦</text><text x="122" y="76" font-size="28">🐰</text></svg>`,
+      lotusBee: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="68" r="46" fill="#FFE4E6"/><text x="74" y="80" font-size="42">🪷</text><text x="125" y="48" font-size="24">🐝</text><text x="44" y="50" font-size="24">🐘</text></svg>`,
+      sleepingLion: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="48" fill="#FEF3C7"/><text x="72" y="80" font-size="46">🦁</text><text x="126" y="45" font-size="22">💤</text><text x="40" y="85" font-size="24">🦌</text></svg>`,
+      frogWell: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><ellipse cx="100" cy="92" rx="54" ry="20" fill="#38BDF8" stroke="#64748B" stroke-width="6"/><text x="80" y="86" font-size="38">🐸</text><text x="132" y="48" font-size="22">🎵</text></svg>`,
+      shivaFamily: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><rect x="30" y="22" width="140" height="88" rx="20" fill="#F3E8FF"/><text x="48" y="64" font-size="28">🐘</text><text x="86" y="64" font-size="28">🦚</text><text x="124" y="64" font-size="28">🐂</text><text x="86" y="98" font-size="26">🐒</text></svg>`,
+      happyHeart: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="46" fill="#FFE4E6"/><text x="76" y="78" font-size="44">💖</text><text x="44" y="52" font-size="20">🌤️</text><text x="138" y="52" font-size="20">😊</text></svg>`,
+      moreCookie: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="46" fill="#FFF0E5"/><text x="74" y="78" font-size="44">🍪</text><text x="130" y="50" font-size="24">👶</text><text x="42" y="52" font-size="22">🙌</text></svg>`,
+      carefulStep: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="46" fill="#E0F2FE"/><text x="76" y="78" font-size="44">🦉</text><text x="130" y="52" font-size="22">💡</text></svg>`,
+      trueFriends: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="46" fill="#E6F9F6"/><text x="64" y="78" font-size="36">🐶</text><text x="104" y="78" font-size="36">🐱</text><text x="88" y="42" font-size="20">❤️</text></svg>`,
+      newClothes: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="65" cy="68" r="34" fill="#F1F5F9"/><text x="48" y="78" font-size="30">👕</text><text x="93" y="74" font-size="20">➡️</text><circle cx="138" cy="68" r="34" fill="#FEF3C7"/><text x="120" y="78" font-size="32">🧥</text></svg>`,
+      mangoSeedKarma: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="46" fill="#FEF9C3"/><text x="74" y="78" font-size="44">🥭</text><text x="44" y="82" font-size="22">🌱</text><text x="136" y="50" font-size="22">☀️</text></svg>`,
+      morningPalms: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="48" fill="#FEF3C7"/><text x="74" y="78" font-size="44">👐</text><text x="88" y="38" font-size="22">🌞</text></svg>`,
+      earthLove: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="48" fill="#E6F9F6"/><text x="74" y="78" font-size="44">🌏</text><text x="132" y="52" font-size="22">👣</text></svg>`,
+      lampLight: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><rect x="35" y="22" width="130" height="86" rx="20" fill="#312E81"/><text x="74" y="80" font-size="46">🪔</text><text x="126" y="48" font-size="20">✨</text></svg>`,
+      dovesNet: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="48" fill="#E0F2FE"/><text x="62" y="65" font-size="30">🕊️</text><text x="108" y="65" font-size="30">🕊️</text><text x="85" y="92" font-size="30">🕊️</text></svg>`,
+      monkeyCroc: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="48" fill="#DCFCE7"/><text x="62" y="76" font-size="36">🐒</text><text x="104" y="80" font-size="36">🐊</text></svg>`,
+      ganeshaParents: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="48" fill="#FFE4E6"/><text x="74" y="78" font-size="44">🐘</text><text x="130" y="52" font-size="24">💖</text></svg>`,
+      palmTreeFlying: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="48" fill="#E0F2FE"/><text x="74" y="80" font-size="46">🌴</text><text x="128" y="45" font-size="22">☁️</text></svg>`,
+      squirrelGuava: `<svg viewBox="0 0 200 130" class="w-full h-32 mx-auto"><circle cx="100" cy="65" r="48" fill="#FEF3C7"/><text x="68" y="78" font-size="40">🐿️</text><text x="115" y="74" font-size="28">🍐</text></svg>`
+    };
+
+    // =========================================================================
+    // 2. COMPLETE STRUCTURED CONTENT DATABASE
+    // =========================================================================
+    const CATEGORIES = [
+      { id: 'home', label: 'Home Hub', icon: '🏠', desc: 'Daily routines, star tracker & 5 elements discovery' },
+      { id: 'vidya', label: 'Vidyāpraśaṃsā (9)', icon: '📚', desc: 'In Praise of Knowledge — 9 classical shlokas on why learning is the greatest treasure.' },
+      { id: 'lokahitam', label: 'Lokahitam Song (5)', icon: '🎶', desc: 'Dr. Shridhar Bhaskar Varnekar’s uplifting marching song about helping the world.' },
+      { id: 'subhashitam', label: 'Subhāṣitāni (12)', icon: '🦉', desc: '12 timeless Sanskrit gems of wit, nature, animals, and life wisdom.' },
+      { id: 'daily', label: 'Daily & Peace Mantras', icon: '🌅', desc: 'Morning, mealtime, lamp-lighting, and universal peace prayers.' },
+      { id: 'stories', label: 'Panchatantra & Epics', icon: '🦁', desc: 'Animal fables and epic character tales with one-line Sanskrit maxims.' },
+      { id: 'bengali', label: 'Bengali Gems (বাংলা)', icon: '🪷', desc: 'Beloved Tagore, Nazrul & traditional Bengali rhymes with transliteration & actions.' }
+    ];
+
+    const FIVE_ELEMENTS = [
+      {
+        name: 'Pṛthvī (পৃথিবী)',
+        english: 'Earth',
+        emoji: '🌍',
+        color: 'bg-amber-100 border-amber-300',
+        prompt: 'Stomp your feet gently on the floor! Feel how strong Mother Earth holds us up—just like our bones!'
+      },
+      {
+        name: 'Āpaḥ (আপঃ)',
+        english: 'Water',
+        emoji: '💧',
+        color: 'bg-sky-100 border-sky-300',
+        prompt: 'Take a sip of water or wiggle like a fish! Water keeps flowers, rivers, and our bodies fresh!'
+      },
+      {
+        name: 'Tejas (তেজস্)',
+        english: 'Fire / Warmth',
+        emoji: '☀️',
+        color: 'bg-orange-100 border-orange-300',
+        prompt: 'Rub your palms together fast until they feel warm! That cozy warmth comes from the Sun!'
+      },
+      {
+        name: 'Vāyu (বায়ু)',
+        english: 'Air / Breeze',
+        emoji: '🌬️',
+        color: 'bg-teal-100 border-teal-300',
+        prompt: 'Take a big deep breath in and blow like the wind—whoooosh! Air dances inside our lungs!'
+      },
+      {
+        name: 'Ākāśa (আকাশ)',
+        english: 'Sky / Space',
+        emoji: '🌌',
+        color: 'bg-purple-100 border-purple-300',
+        prompt: 'Stretch both arms wide open up to the ceiling! Space gives room for birds to fly and us to grow!'
+      }
+    ];
+
+    const WISDOM_ITEMS = [
+      // ==================== VIDYAPRASAMSA (ALL 9 SHLOKAS) ====================
+      {
+        id: 'vidya-1',
+        category: 'vidya',
+        number: 'Shloka 1 of 9',
+        title: 'Knowledge Brings Humility & Joy',
+        routine: 'morning',
+        emoji: '🌳',
+        actionPrompt: 'Bend down low like a mango tree heavy with sweet fruit!',
+        soundEffect: 'chime',
+        svg: SVGS.mangoTree,
+        devanagari: 'विद्या ददाति विनयं विनयाद् याति पात्रताम्।\nपात्रत्वाद्धनमाप्नोति धनाद् धर्मस्ततः सुखम्॥१॥',
+        enTranslit: 'Vidyā dadāti vinayaṃ vinayād yāti pātratām |\nPātratvāddhanamāpnoti dhanād dharmastataḥ sukham || 1 ||',
+        bnTranslit: 'বিদ্যা দদাতি বিনয়ং বিনয়াদ্ যাতি পাত্রতাম্।\nপাত্রত্বাদ্ধনমাপ্নোতি ধনাদ্ ধর্মস্ততঃ সুখম্॥১॥',
+        words: [
+          { skt: 'विद्या (Vidyā)', mean: 'Knowledge / জ্ঞান' },
+          { skt: 'ददाति (dadāti)', mean: 'Gives / দেয়' },
+          { skt: 'विनयम् (vinayam)', mean: 'Humility, politeness / বিনয়, নম্রতা' },
+          { skt: 'पात्रताम् (pātratām)', mean: 'Worthiness / যোগ্যতা' },
+          { skt: 'धनम् (dhanam)', mean: 'Wealth / সম্পদ' },
+          { skt: 'धर्मः (dharmaḥ)', mean: 'Righteousness, charity / সৎকর্ম' },
+          { skt: 'सुखम् (sukham)', mean: 'Happiness / সুখ' }
+        ],
+        explanation: 'True knowledge makes a person humble and polite. Humility makes a person worthy and capable. Worthiness brings wealth, and when wealth is used for righteous deeds and helping others, it brings true happiness.',
+        anecdote: 'Tell him about a big mango tree. When a tree has no fruit, its branches stand stiff and high. When it becomes full of sweet mangoes (knowledge), its branches bend down low (humility) so everyone can reach the fruit!'
+      },
+      {
+        id: 'vidya-2',
+        category: 'vidya',
+        number: 'Shloka 2 of 9',
+        title: 'The Treasure That Grows When Shared',
+        routine: 'mealtime',
+        emoji: '💎',
+        actionPrompt: 'Clap your hands together—when you teach a clap, both of us know it!',
+        soundEffect: 'sparkle',
+        svg: SVGS.treasureBook,
+        devanagari: 'न चौरहार्यं न च राजहार्यं न भ्रातृभाज्यं न च भारकारि।\nव्यये कृते वर्धत एव नित्यं विद्याधनं सर्वधनप्रधानम्॥२॥',
+        enTranslit: 'Na caurahāryaṃ na ca rājahāryaṃ na bhrātṛbhājyaṃ na ca bhārakāri |\nVyaye kṛte vardhata eva nityaṃ vidyādhanaṃ sarvadhanapradhānam || 2 ||',
+        bnTranslit: 'ন চোরহার্যং ন চ রাজহার্যং ন ভ্রাতৃভাজ্যং ন চ ভারকারি।\nব্যয়ে কৃতে বর্ধত এব নিত্যং বিদ্যাধনং সর্বধনপ্রধানম্॥২॥',
+        words: [
+          { skt: 'न चौरहार्यम् (na caurahāryam)', mean: 'Cannot be stolen / চোরে নিতে পারে না' },
+          { skt: 'न राजहार्यम् (na rājahāryam)', mean: 'Cannot be seized by kings / রাজা কাড়তে পারে না' },
+          { skt: 'न भ्रातृभाज्यम् (na bhrātṛbhājyam)', mean: 'Not divided among brothers / ভাইদের মধ্যে ভাগ হয় না' },
+          { skt: 'न भारकारि (na bhārakāri)', mean: 'Not heavy / বোঝাস্বরূপ নয়' },
+          { skt: 'व्यये कृते (vyaye kṛte)', mean: 'When spent/shared / দান বা ব্যয় করলে' },
+          { skt: 'वर्धते (vardhate)', mean: 'Grows / বাড়ে' },
+          { skt: 'सर्वधनप्रधानम् (sarvadhanapradhānam)', mean: 'Supreme wealth / সকল ধনের শ্রেষ্ঠ' }
+        ],
+        explanation: 'Knowledge is the greatest treasure because thieves cannot steal it, rulers cannot take it away, siblings cannot divide it, and it never feels heavy. Unlike money, the more you share knowledge, the more it grows.',
+        anecdote: 'Show him two cookies. If he gives one away, he has one left. Now teach him a silly clap. When he teaches that clap to you, he still knows it AND now both of you know it!'
+      },
+      {
+        id: 'vidya-3',
+        category: 'vidya',
+        number: 'Shloka 3 of 9',
+        title: 'Like a Mother, Father & Wish-Tree',
+        routine: 'bedtime',
+        emoji: '🤱',
+        actionPrompt: 'Give Mama & Papa a giant protective bear hug!',
+        soundEffect: 'warm',
+        svg: SVGS.familyShield,
+        devanagari: 'मातेव रक्षति पितेव हिते नियुङ्क्ते\nकान्तेव चाभिरमयत्यपनीय खेदम्।\nलक्ष्मीं तनोति वितनोति च दिक्षु कीर्तिं\nकिं किं न साधयति कल्पलतेव विद्या॥३॥',
+        enTranslit: 'Māteva rakṣati piteva hite niyuṅkte\nKānteva cābhiramayatyapanīya khedam |\nLakṣmīṃ tanoti vitanoti ca dikṣu kīrtiṃ\nKiṃ kiṃ na sādhayati kalpalateva vidyā || 3 ||',
+        bnTranslit: 'মাতেব রক্ষতি পিতেব হিতে নিযুঙ্ক্তে\nকান্তেব চাভিরময়ত্যপনীয় খেদম্।\nলক্ষ্মীং তনোতি বিতনোতি চ দিক্ষু কীর্তিং\nকিং কিং ন সাধয়তি কল্পলতেব বিদ্যা॥৩॥',
+        words: [
+          { skt: 'मातेव रक्षति (māteva rakṣati)', mean: 'Protects like a mother / মায়ের মতো রক্ষা করে' },
+          { skt: 'पितेव हिते (piteva hite)', mean: 'Guides in good like a father / বাবার মতো মঙ্গলে নিযুক্ত করে' },
+          { skt: 'अभिरमयति (abhiramayati)', mean: 'Brings delight / আনন্দ দেয়' },
+          { skt: 'अपनीय खेदम् (apanīya khedam)', mean: 'Removing sorrow / দুঃখ দূর করে' },
+          { skt: 'दिक्षु कीर्तिम् (dikṣu kīrtim)', mean: 'Fame in all directions / সব দিকে যশ ছড়ায়' },
+          { skt: 'कल्पलतेव (kalpalateva)', mean: 'Like a wish-fulfilling creeper / কল্পলতার মতো' }
+        ],
+        explanation: 'Knowledge protects us like a mother, guides us toward what is right like a father, and removes our sadness. It brings prosperity and spreads our good name everywhere—like a wish-fulfilling magic creeper!',
+        anecdote: 'Point out how Mama keeps him safe from hot things, Papa shows him how to walk safely, and his favorite storybook makes him smile when he is cranky. Learning is a magic wand that does all three!'
+      },
+      {
+        id: 'vidya-4',
+        category: 'vidya',
+        number: 'Shloka 4 of 9',
+        title: 'The Invisible Backpack of Knowledge',
+        routine: 'playtime',
+        emoji: '🐄',
+        actionPrompt: 'Pat your head—your invisible magic backpack travels everywhere with you!',
+        soundEffect: 'chime',
+        svg: SVGS.kamadhenu,
+        devanagari: 'कामधेनुगुणा विद्या ह्यकाले फलदायिनी।\nप्रवासे मातृसदृशी विद्या गुप्तं धनं स्मृतम्॥४॥',
+        enTranslit: 'Kāmadhenuguṇā vidyā hyakāle phaladāyinī |\nPravāse mātṛsadṛśī vidyā guptaṃ dhanaṃ smṛtam || 4 ||',
+        bnTranslit: 'কামধেনুগুণা বিদ্যা হ্যকালে ফলদায়িনী।\nপ্রবাসে মাতৃসদৃশী বিদ্যা গুপ্তং ধনং স্মৃতম্॥৪॥',
+        words: [
+          { skt: 'कामधेनुगुणा (kāmadhenuguṇā)', mean: 'Like Kamadhenu (wish-cow) / কামধেনুর মতো গুণযুক্ত' },
+          { skt: 'अकाले फलदायिनी (akāle phaladāyinī)', mean: 'Bears fruit even in hard times / অসময়েও ফল দেয়' },
+          { skt: 'प्रवासे (pravāse)', mean: 'In a foreign/strange land / বিদেশে বা অচেনা জায়গায়' },
+          { skt: 'मातृसदृशी (mātṛsadṛśī)', mean: 'Like a mother / মায়ের সমান' },
+          { skt: 'गुप्तं धनम् (guptaṃ dhanam)', mean: 'Hidden treasure / গোপন ধন' }
+        ],
+        explanation: 'Knowledge has the power of Kamadhenu (the divine wish-fulfilling cow), helping us even in difficult times. When you travel to a strange place, knowledge cares for you like a mother. It is a secret treasure safely hidden inside you.',
+        anecdote: 'When we go to a new park, we pack snacks and water in a backpack so you feel cozy. Knowledge is an invisible backpack inside your head that goes everywhere with you!'
+      },
+      {
+        id: 'vidya-5',
+        category: 'vidya',
+        number: 'Shloka 5 of 9',
+        title: 'Knowledge Must Be Inside Us, Not Just in Books',
+        routine: 'playtime',
+        emoji: '🍌',
+        actionPrompt: 'Pretend to unlock a box and take a yummy bite of a banana!',
+        soundEffect: 'pop',
+        svg: SVGS.lockedBox,
+        devanagari: 'पुस्तकस्था तु या विद्या परहस्तगतं धनम्।\nकार्यकाले समुत्पन्ने न सा विद्या न तद्धनम्॥५॥',
+        enTranslit: 'Pustakasthā tu yā vidyā parahastagataṃ dhanam |\nKāryakāle samutpanne na sā vidyā na taddhanam || 5 ||',
+        bnTranslit: 'পুস্তকস্থা তু যা বিদ্যা পরহস্তগতং ধনম্।\nকার্যকালে সমুৎপন্নে ন সা বিদ্যা ন তদ্ধনম্॥৫॥',
+        words: [
+          { skt: 'पुस्तकस्था (pustakasthā)', mean: 'Remaining only in a book / বইয়ের মধ্যে থাকা' },
+          { skt: 'परहस्तगतम् (parahastagatam)', mean: 'In someone else’s hands / অন্যের হাতে থাকা' },
+          { skt: 'कार्यकाले (kāryakāle)', mean: 'At the time of need / কাজের সময়ে' },
+          { skt: 'समुत्पन्ने (samutpanne)', mean: 'When arisen / উপস্থিত হলে' },
+          { skt: 'न सा विद्या (na sā vidyā)', mean: 'That is not knowledge / তা বিদ্যা নয়' }
+        ],
+        explanation: 'Knowledge that sits unread inside books and money held in someone else’s hands are both useless when an urgent need arrives. What we practice and remember is what truly helps us.',
+        anecdote: 'If you are hungry and a yummy banana is locked inside a box, or sitting at the neighbor’s house, you cannot eat it right now! Things help us when we learn them and keep them ready.'
+      },
+      {
+        id: 'vidya-6',
+        category: 'vidya',
+        number: 'Shloka 6 of 9',
+        title: 'Food Fills a Tummy; Learning Fills a Lifetime',
+        routine: 'mealtime',
+        emoji: '🍲',
+        actionPrompt: 'Rub your tummy "Yum!" then point to your brain "Smart!"',
+        soundEffect: 'chime',
+        svg: SVGS.foodVsSkill,
+        devanagari: 'अन्नदानं परं दानं विद्यादानं ततः परम्।\nअन्नेन क्षणिका तृप्तिर्यावज्जीवं च विद्यया॥६॥',
+        enTranslit: 'Annadānaṃ paraṃ dānaṃ vidyādānaṃ tataḥ param |\nAnnena kṣaṇikā tṛptiryāvajjīvaṃ ca vidyayā || 6 ||',
+        bnTranslit: 'অন্নদানং পরং দানং বিদ্যাদানং ততঃ পরম্।\nঅন্নেন ক্ষণিকা তৃপ্তির্যাবজ্জীবং চ বিদ্যয়া॥৬॥',
+        words: [
+          { skt: 'अन्नदानम् (annadānam)', mean: 'Gift of food / অন্ন দান' },
+          { skt: 'विद्यादानम् (vidyādānam)', mean: 'Gift of knowledge / বিদ্যা দান' },
+          { skt: 'ततः परम् (tataḥ param)', mean: 'Even greater than that / তার থেকেও শ্রেষ্ঠ' },
+          { skt: 'क्षणिका तृप्तिः (kṣaṇikā tṛptiḥ)', mean: 'Momentary satisfaction / ক্ষণস্থায়ী তৃপ্তি' },
+          { skt: 'यावज्जीवम् (yāvajjīvam)', mean: 'Lifelong / সারা জীবন ধরে' }
+        ],
+        explanation: 'Feeding someone who is hungry is a noble gift, and teaching someone a skill is even greater. Food satisfies hunger for a few hours, while knowledge nourishes a person for their entire life.',
+        anecdote: 'When you eat breakfast, your tummy is full, but by lunchtime you get hungry again! When you learn how to put on your own shoes, you know how to do it forever.'
+      },
+      {
+        id: 'vidya-7',
+        category: 'vidya',
+        number: 'Shloka 7 of 9',
+        title: 'The Magic Seed of All Good Things',
+        routine: 'morning',
+        emoji: '🌱',
+        actionPrompt: 'Curl up like a tiny seed and slowly grow into a tall apple tree!',
+        soundEffect: 'sparkle',
+        svg: SVGS.magicSeed,
+        devanagari: 'विद्याधनं श्रेष्ठधनं तन्मूलमितरद्धनम्।\nदानेन वर्धते नित्यं न भाराय न च नीयते॥७॥',
+        enTranslit: 'Vidyādhanaṃ śreṣṭhadhanaṃ tanmūlamitaraddhanam |\nDānena vardhate nityaṃ na bhārāya na ca nīyate || 7 ||',
+        bnTranslit: 'বিদ্যাধনং শ্রেষ্ঠধনং তন্মূলমিতরদ্ধনম্।\nদানেন বর্ধতে নিত্যং ন ভারায় ন চ নীয়তে॥৭॥',
+        words: [
+          { skt: 'श्रेष्ठधनम् (śreṣṭhadhanam)', mean: 'Supreme wealth / শ্রেষ্ঠ সম্পদ' },
+          { skt: 'तन्मूलम् (tanmūlam)', mean: 'Rooted in that / সেটাই যার মূল' },
+          { skt: 'इतरद्धनम् (itaraddhanam)', mean: 'Other forms of wealth / অন্যান্য ধন' },
+          { skt: 'दानेन वर्धते (dānena vardhate)', mean: 'Grows by giving / দান করলে বাড়ে' },
+          { skt: 'न भाराय (na bhārāya)', mean: 'Not a burden / বোঝা হয় না' }
+        ],
+        explanation: 'Knowledge is the highest wealth because every other form of prosperity grows from its root. Giving it away increases it daily, and it never weighs you down.',
+        anecdote: 'Think of knowledge like an apple seed, and toys as apples. If you plant one little apple seed, it grows into a whole tree full of apples! Learning is that magic seed.'
+      },
+      {
+        id: 'vidya-8',
+        category: 'vidya',
+        number: 'Shloka 8 of 9',
+        title: 'Practice & Wisdom Bring Pure Joy',
+        routine: 'playtime',
+        emoji: '🧱',
+        actionPrompt: 'Stack imaginary blocks carefully—1, 2, 3—and clap with joy!',
+        soundEffect: 'chime',
+        svg: SVGS.blockTower,
+        devanagari: 'तपो विद्या च विप्रस्य निःश्रेयसकरं परम्।\nतपसा किल्विषं हन्ति विद्ययाऽमृतमश्नुते॥८॥',
+        enTranslit: 'Tapo vidyā ca viprasya niḥśreyasakaraṃ param |\nTapasā kilviṣaṃ hanti vidyayā\'mṛtamaśnute || 8 ||',
+        bnTranslit: 'তপো বিদ্যা চ বিপ্রস্য নিঃশ্রেয়সকরং পরম্।\nতপসা কিল্বিষং হন্তি বিদ্যয়াঽমৃতমশ্নুতে॥৮॥',
+        words: [
+          { skt: 'तपः (tapaḥ)', mean: 'Disciplined effort, focus / তপস্যা, সাধনা' },
+          { skt: 'निःश्रेयसकरम् (niḥśreyasakaram)', mean: 'Bringer of ultimate well-being / পরম কল্যাণকারী' },
+          { skt: 'किल्विषम् हन्ति (kilviṣam hanti)', mean: 'Destroys flaws/mistakes / দোষ নাশ করে' },
+          { skt: 'अमृतम् अश्नुते (amṛtam aśnute)', mean: 'Tastes eternal bliss / অমৃত বা পরম আনন্দ লাভ করে' }
+        ],
+        explanation: 'Patient, focused practice (Tapas) and true understanding (Vidya) lead to supreme well-being. Practice clears away our mistakes, and wisdom lets us taste lasting joy.',
+        anecdote: 'When you try patiently to stack blocks without giving up (Tapas), you fix wobbly towers. Once you learn how to balance them (Vidya), you clap with pure joy!'
+      },
+      {
+        id: 'vidya-9',
+        category: 'vidya',
+        number: 'Shloka 9 of 9',
+        title: 'The Sage’s Unstealable Treasure',
+        routine: 'bedtime',
+        emoji: '👑',
+        actionPrompt: 'Point to your heart and head—your best stories live safely inside!',
+        soundEffect: 'warm',
+        svg: SVGS.sageAndKing,
+        devanagari: 'धनं धनं नैव मतं बुधानां विद्यैव वित्तं मतमस्ति तेषाम्।\nचौरो न यां चोरयितुं समर्थो भूपोऽपहर्तुं न च यां समर्थः॥९॥',
+        enTranslit: 'Dhanaṃ dhanaṃ naiva mataṃ budhānāṃ vidyaiva vittaṃ matamasti teṣām |\nCauro na yāṃ corayituṃ samartho bhūpo\'pahartuṃ na ca yāṃ samarthaḥ || 9 ||',
+        bnTranslit: 'ধনং ধনং নৈব মতং বুধানাং বিদ্যৈব বিত্তং মতমস্তি তেষাম্।\nচৌরো ন যাং চোরয়িতুং সমর্থো ভূপোঽপহর্তুং ন চ যাং সমর্থঃ॥৯॥',
+        words: [
+          { skt: 'बुधानाम् मतम् (budhānām matam)', mean: 'Belief of the wise / জ্ঞানীদের মত' },
+          { skt: 'विद्यैव वित्तम् (vidyaiva vittam)', mean: 'Knowledge alone is wealth / একমাত্র বিদ্যাই প্রকৃত সম্পদ' },
+          { skt: 'चौरः (cauraḥ)', mean: 'Thief / চোর' },
+          { skt: 'भूपः (bhūpaḥ)', mean: 'King, ruler / রাজা' },
+          { skt: 'अपहर्तुम् समर्थः (apahartum samarthaḥ)', mean: 'Capable of snatching away / কেড়ে নিতে সক্ষম' }
+        ],
+        explanation: 'Wise people do not consider mere coins to be true wealth; in their eyes, knowledge alone is real treasure—because no thief can steal it and no ruler can take it away.',
+        anecdote: 'Bedtime story: A king had boxes of gold, while a wise sage had only songs and stories in his head. When a storm washed the gold away, the king was sad, but the sage still had all his stories safe inside!'
+      },
+
+      // ==================== LOKAHITAM MAMA KARANIYAM (REFRAIN + 4 STANZAS) ====================
+      {
+        id: 'loka-0',
+        category: 'lokahitam',
+        number: 'Refrain (Chorus)',
+        title: 'Think, Speak & Do Good for the World!',
+        routine: 'morning',
+        emoji: '🌍',
+        actionPrompt: 'Point to head (Manasā), mouth (Vacasā), then hold out helping hands (Lokahitam)!',
+        soundEffect: 'chime',
+        svg: SVGS.helpingHands,
+        devanagari: 'मनसा सततं स्मरणीयम्\nवचसा सततं वदनीयम्\nलोकहितं मम करणीयम् ॥ ॥ लोकहितं ॥',
+        enTranslit: 'Manasā satataṃ smaraṇīyam\nVacasā satataṃ vadanīyam\nLokahitaṃ mama karaṇīyam || || Lokahitaṃ ||',
+        bnTranslit: 'মনসা সততং স্মরণীয়ম্\nবচসা সততং বদনীয়ম্\nলোকহিতং মম করণীয়ম্ ॥ ॥ লোকহিতং ॥',
+        words: [
+          { skt: 'मनसा (manasā)', mean: 'With the mind / মনের দ্বারা' },
+          { skt: 'सततम् (satatam)', mean: 'Always / সর্বদা' },
+          { skt: 'स्मरणीयम् (smaraṇīyam)', mean: 'Must be remembered / স্মরণ করা উচিত' },
+          { skt: 'वचसा (vacasā)', mean: 'With speech / কথার দ্বারা' },
+          { skt: 'वदनीयम् (vadanīyam)', mean: 'Must be spoken / বলা উচিত' },
+          { skt: 'लोकहितम् (lokahitam)', mean: 'Welfare of the world / জগতের মঙ্গল' },
+          { skt: 'करणीयम् (karaṇīyam)', mean: 'Must be done / করা উচিত' }
+        ],
+        explanation: 'I must always remember in my mind, always speak with my words, and constantly act for one purpose: doing good for the world and helping others.',
+        anecdote: 'Sing the "-nīyam" endings loudly together! Point to your head for kind thoughts, mouth for sweet words, and stretch out both little hands to help.'
+      },
+      {
+        id: 'loka-1',
+        category: 'lokahitam',
+        number: 'Stanza 1 of 4',
+        title: 'Stay Bright & Active Like Honeybees',
+        routine: 'morning',
+        emoji: '🐝',
+        actionPrompt: 'Stretch awake like morning sunshine and buzz like a happy busy bee!',
+        soundEffect: 'buzz',
+        svg: SVGS.busyBee,
+        devanagari: 'न भोगभवने रमणीयम्\nन च सुखशयने शयनीयम् ।\nअहर्निशं जागरणीयम्\nलोकहितं मम करणीयम् ॥ ॥१॥',
+        enTranslit: 'Na bhogabhavane ramaṇīyam\nNa ca sukhaśayane śayanīyam |\nAharniśaṃ jāgaraṇīyam\nLokahitaṃ mama karaṇīyam || || 1 ||',
+        bnTranslit: 'ন ভোগভবনে রমণীয়ম্\nন চ সুখশয়নে শয়নীয়ম্ ।\nঅহর্নিশং জাগরণীয়ম্\nলোকহিতং মম করণীয়ম্ ॥ ॥১॥',
+        words: [
+          { skt: 'भोगभवने (bhogabhavane)', mean: 'In a palace of luxury / বিলাসবহুল প্রাসাদে' },
+          { skt: 'रमणीयम् (ramaṇīyam)', mean: 'Should lounge lazily / বিলাসে মত্ত হওয়া উচিত' },
+          { skt: 'सुखशयने (sukhaśayane)', mean: 'On a cozy bed / আরামের বিছানায়' },
+          { skt: 'शयनीयम् (śayanīyam)', mean: 'Should keep sleeping / ঘুমিয়ে থাকা উচিত' },
+          { skt: 'अहर्निशम् (aharniśam)', mean: 'Day and night / দিনরাত' },
+          { skt: 'जागरणीयम् (jāgaraṇīyam)', mean: 'Must stay awake & alert / জেগে ও সজাগ থাকা উচিত' }
+        ],
+        explanation: 'We should not spend our lives idling in luxury or sleeping away in comfort. Instead, we must stay alert and active day and night, ready to do good for others.',
+        anecdote: 'Little ants and honeybees don’t lounge on leaf beds all day—they wake up bright and early, buzzing happily to help their whole hive!'
+      },
+      {
+        id: 'loka-2',
+        category: 'lokahitam',
+        number: 'Stanza 2 of 4',
+        title: 'Hurry Quickly to Lend a Hand',
+        routine: 'playtime',
+        emoji: '⚡',
+        actionPrompt: 'Zoom quickly like a superhero helper picking up fallen crayons!',
+        soundEffect: 'sparkle',
+        svg: SVGS.swiftAction,
+        devanagari: 'न जातु दुःखं गणनीयम्\nन च निजसौख्यं मननीयम् ।\nकार्यक्षेत्रे त्वरणीयम्\nलोकहितं मम करणीयम् ॥ ॥२॥',
+        enTranslit: 'Na jātu duḥkhaṃ gaṇanīyam\nNa ca nijasaukhyaṃ mananīyam |\nKāryakṣetre tvaraṇīyam\nLokahitaṃ mama karaṇīyam || || 2 ||',
+        bnTranslit: 'ন জাতু দুঃখং গণনীয়ম্\nন চ নিজসৌখ্যং মননীয়ম্ ।\nকার্যক্ষেত্রে ত্বরণীয়ম্\nলোকহিতং মম করণীয়ম্ ॥ ॥২॥',
+        words: [
+          { skt: 'न जातु (na jātu)', mean: 'Never at all / কখনোই না' },
+          { skt: 'दुःखं गणनीयम् (duḥkhaṃ gaṇanīyam)', mean: 'Count troubles / দুঃখ গণনা করা উচিত' },
+          { skt: 'निजसौख्यम् (nijasaukhyam)', mean: 'One’s own comfort / নিজের সুখ' },
+          { skt: 'मननीयम् (mananīyam)', mean: 'Dwell upon / চিন্তা করা উচিত' },
+          { skt: 'कार्यक्षेत्रे (kāryakṣetre)', mean: 'In the field of work / কাজের ক্ষেত্রে' },
+          { skt: 'त्वरणीयम् (tvaraṇīyam)', mean: 'Must hurry/act swiftly / দ্রুত এগিয়ে যাওয়া উচিত' }
+        ],
+        explanation: 'We should never sit around counting our own troubles or thinking only of personal comfort. Instead, we must hurry enthusiastically into our duty to serve others.',
+        anecdote: 'When a friend drops all their crayons on the floor, instead of grumbling, we jump right up quickly (tvaraṇīyam) to help pick them up together!'
+      },
+      {
+        id: 'loka-3',
+        category: 'lokahitam',
+        number: 'Stanza 3 of 4',
+        title: 'Swim the Ocean & Climb the Mountain!',
+        routine: 'playtime',
+        emoji: '🏔️',
+        actionPrompt: 'Make big swimming arms (Sāgare), climb high (Parvate), and tiptoe through the jungle!',
+        soundEffect: 'chime',
+        svg: SVGS.oceanMountain,
+        devanagari: 'दुःखसागरे तरणीयम्\nकष्टपर्वते चरणीयम् ।\nविपत्तिविपिने भ्रमणीयम्\nलोकहितं मम करणीयम् ॥ ॥३॥',
+        enTranslit: 'Duḥkhasāgare taraṇīyam\nKaṣṭaparvate caraṇīyam |\nVipattivipine bhramaṇīyam\nLokahitaṃ mama karaṇīyam || || 3 ||',
+        bnTranslit: 'দুঃখসাগরে তরণীয়ম্\nকষ্টপর্বতে চরণীয়ম্ ।\nবিপত্তিবিপিনে ভ্রমণীয়ম্\nলোকহিতং মম করণীয়ম্ ॥ ॥৩॥',
+        words: [
+          { skt: 'दुःखसागरे (duḥkhasāgare)', mean: 'In the ocean of sorrow / দুঃখরূপ সাগরে' },
+          { skt: 'तरणीयम् (taraṇīyam)', mean: 'Must swim across / সাঁতার কেটে পার হতে হবে' },
+          { skt: 'कष्टपर्वते (kaṣṭaparvate)', mean: 'On the mountain of hardships / কষ্টরূপ পর্বতে' },
+          { skt: 'चरणीयम् (caraṇīyam)', mean: 'Must climb / আরোহণ করতে হবে' },
+          { skt: 'विपत्तिविपिने (vipattivipine)', mean: 'In the forest of dangers / বিপদরূপ বনে' },
+          { skt: 'भ्रमणीयम् (bhramaṇīyam)', mean: 'Must walk fearlessly / নির্ভয়ে চলতে হবে' }
+        ],
+        explanation: 'Even if we have to swim across an ocean of sorrow, climb a steep mountain of difficulties, or walk through a thick forest of dangers, we move forward bravely to help others.',
+        anecdote: 'Living-room adventure! Pretend the rug is a blue ocean (swim!), sofa cushions are tall mountains (climb!), and chairs are jungle trees (tiptoe!) to rescue a lost teddy bear.'
+      },
+      {
+        id: 'loka-4',
+        category: 'lokahitam',
+        number: 'Stanza 4 of 4',
+        title: 'Bring a Bright Flashlight to Friends in the Dark',
+        routine: 'bedtime',
+        emoji: '🔦',
+        actionPrompt: 'Shine an imaginary flashlight into dark corners to help a little bunny find home!',
+        soundEffect: 'warm',
+        svg: SVGS.flashlightForest,
+        devanagari: 'गहनारण्ये घनान्धकारे\nबन्धुजना ये स्थिता गह्वरे ।\nतत्र मया सञ्चरणीयम्\nलोकहितं मम करणीयम् ॥ ॥४॥',
+        enTranslit: 'Gahanāraṇye ghanāndhakāre\nBandhujanā ye sthitā gahvare |\nTatra mayā sañcaraṇīyam\nLokahitaṃ mama karaṇīyam || || 4 ||',
+        bnTranslit: 'গহনারণ্যে ঘনান্ধকারে\nবন্ধুজনা যে স্থিতা গহ্বরে ।\nতত্র ময়া সঞ্চরণীয়ম্\nলোকহিতং মম করণীয়ম্ ॥ ॥৪॥',
+        words: [
+          { skt: 'गहनारण्ये (gahanāraṇye)', mean: 'In the dense forest / গভীর অরণ্যে' },
+          { skt: 'घनान्धकारे (ghanāndhakāre)', mean: 'In pitch darkness / ঘন অন্ধকারে' },
+          { skt: 'बन्धुजनाः (bandhujanāḥ)', mean: 'Fellow humans, brothers & sisters / বন্ধুজনেরা' },
+          { skt: 'गह्वरे स्थिताः (gahvare sthitāḥ)', mean: 'Trapped in deep caves / গভীর গুহায় আটকা পড়া' },
+          { skt: 'तत्र मया सञ्चरणीयम् (tatra mayā sañcaraṇīyam)', mean: 'There I must go / সেখানে আমাকে যেতে হবে' }
+        ],
+        explanation: 'Wherever fellow human beings are lost or suffering—even if trapped in deep caves inside a dark forest—I must go there to bring them light and comfort.',
+        anecdote: 'A little bunny got stuck in a dark burrow under a bush. A kind little boy brings a bright flashlight so the bunny isn’t scared anymore and hops happily home!'
+      },
+
+      // ==================== SUBHASHITANI (ALL 12 VERSES) ====================
+      {
+        id: 'subh-1',
+        category: 'subhashitam',
+        number: 'Subhashitam 1 of 12',
+        title: 'Goddess Saraswati’s Magic Treasure Chest',
+        routine: 'morning',
+        emoji: '🪄',
+        actionPrompt: 'Sing a word out loud together—sharing songs makes them grow!',
+        soundEffect: 'sparkle',
+        svg: SVGS.treasureBook,
+        devanagari: 'अपूर्वः कोऽपि कोशोऽयं विद्यते तव भारति।\nव्ययतो वृद्धिमाप्नोति क्षयमायाति सञ्चयात्॥१॥',
+        enTranslit: 'Apūrvaḥ ko\'pi kośo\'yaṃ vidyate tava bhārati |\nVyayato vṛddhimāpnoti kṣayamāyāti sañcayāt || 1 ||',
+        bnTranslit: 'অপূর্বঃ কোঽপি কোশোঽয়ং বিদ্যতে তব ভারতি।\nব্যয়তো বৃদ্ধিমাপ্নোতি ক্ষয়মায়াতি সঞ্চয়াত্॥১॥',
+        words: [
+          { skt: 'अपूर्वः कोशः (apūrvaḥ kośaḥ)', mean: 'Extraordinary treasure / অপূর্ব ভান্ডার' },
+          { skt: 'भारति (bhārati)', mean: 'O Goddess Saraswati / হে সরস্বতী' },
+          { skt: 'व्ययतः वृद्धिम् (vyayataḥ vṛddhim)', mean: 'Grows by spending / ব্যয় করলে বাড়ে' },
+          { skt: 'क्षयम् आयाति (kṣayam āyāti)', mean: 'Shrinks / কমে যায়' },
+          { skt: 'सञ्चयात् (sañcayāt)', mean: 'By hoarding / জমিয়ে রাখলে' }
+        ],
+        explanation: 'O Goddess Saraswati, your treasure of knowledge is truly unique: the more you spend and share it, the more it grows; the more you hoard it to yourself, the more it fades away.',
+        anecdote: 'If you keep a new word locked quietly inside your mouth, you forget it. When you sing it out loud with Mama and Papa, you remember it better and better!'
+      },
+      {
+        id: 'subh-2',
+        category: 'subhashitam',
+        number: 'Subhashitam 2 of 12',
+        title: 'The Daydreaming Bee & The Elephant',
+        routine: 'playtime',
+        emoji: '🐘',
+        actionPrompt: 'Cup hands like a lotus with a "Bzzz" bee inside—then stomp like an elephant trunk!',
+        soundEffect: 'elephant',
+        svg: SVGS.lotusBee,
+        devanagari: 'रात्रिर्गमिष्यति भविष्यति सुप्रभातं / भास्वान् उदेष्यति हसिष्यति पङ्कजश्रीः।\nइत्थं विचिन्तयति कोशगते द्विरेफे / हा हन्त हन्त नलिनीं गज उज्जहार॥२॥',
+        enTranslit: 'Rātrirgamiṣyati bhaviṣyati suprabhātaṃ / bhāsvān udeṣyati hasiṣyati paṅkajaśrīḥ |\nItthaṃ vicintayati kośagate dvirephe / hā hanta hanta nalinīṃ gaja ujjahāra || 2 ||',
+        bnTranslit: 'রাত্রির্গমিষ্যতি ভবিষ্যতি সুপ্রভাতং / ভাস্বান্ উদেয়তি হসিষ্যতি পঙ্কজশ্রীঃ।\nইত্থং বিচিন্তয়তি কোশগতে দ্বিরেফে / হা হন্ত হন্ত নলিনীং গজ উজ্জহার॥২॥',
+        words: [
+          { skt: 'रात्रिर्गमिष्यति (rātrirgamiṣyati)', mean: 'Night will pass / রাত চলে যাবে' },
+          { skt: 'सुप्रभातम् (suprabhātam)', mean: 'Beautiful morning / সুন্দর সকাল' },
+          { skt: 'भास्वान् उदेष्यति (bhāsvān udeṣyati)', mean: 'Sun will rise / সূর্য উঠবে' },
+          { skt: 'कोशगते द्विरेफे (kośagate dvirephe)', mean: 'Bee inside the flower bud / কুঁড়ির ভেতরে থাকা ভ্রমর' },
+          { skt: 'गजः उज्जहार (gajaḥ ujjahāra)', mean: 'Elephant uprooted / হাতি উপড়ে ফেলল' }
+        ],
+        explanation: 'A bee trapped inside a closed lotus at night dreamed of the morning sunrise—not knowing an elephant was walking over to uproot the plant! Lesson: Don’t endlessly postpone good actions.',
+        anecdote: 'Cup your hands like a lotus closing at night with a sleepy "bzzz" bee inside—then suddenly swing your arm like a big elephant’s trunk ("Toot! Whoosh!") pulling up the flower!'
+      },
+      {
+        id: 'subh-3',
+        category: 'subhashitam',
+        number: 'Subhashitam 3 of 12',
+        title: 'The Sleepy Lion Must Get Up & Try!',
+        routine: 'playtime',
+        emoji: '🦁',
+        actionPrompt: 'Snore like a sleepy lion ("Zzz... ROAR!"), then hop up to do something!',
+        soundEffect: 'roar',
+        svg: SVGS.sleepingLion,
+        devanagari: 'उद्यमेन हि सिध्यन्ति कार्याणि न मनोरथैः।\nन हि सुप्तस्य सिंहस्य प्रविशन्ति मुखे मृगाः॥३॥',
+        enTranslit: 'Udyamena hi sidhyanti kāryāṇi na manorathaiḥ |\nNa hi suptasya siṃhasya praviśanti mukhe mṛgāḥ || 3 ||',
+        bnTranslit: 'উদ্যমেন হি সিধ্যন্তি কার্যাণি ন মনোরথৈঃ।\nন হি সুপ্তস্য সিংহস্য প্রবিশন্তি মুখে মৃগাঃ॥৩॥',
+        words: [
+          { skt: 'उद्यमेन (udyamena)', mean: 'By effort/hard work / পরিশ্রমের দ্বারা' },
+          { skt: 'सिध्यन्ति कार्याणि (sidhyanti kāryāṇi)', mean: 'Tasks succeed / কাজ সফল হয়' },
+          { skt: 'न मनोरथैः (na manorathaiḥ)', mean: 'Not by wishes alone / শুধু ইচ্ছায় নয়' },
+          { skt: 'सुप्तस्य सिंहस्य (suptasya siṃhasya)', mean: 'Of a sleeping lion / ঘুমন্ত সিংহের' },
+          { skt: 'प्रविशन्ति मुखे मृगाः (praviśanti mukhe mṛgāḥ)', mean: 'Deer enter the mouth / মুখে হরিণ ঢোকে না' }
+        ],
+        explanation: 'Goals succeed through effort and action, never by daydreaming alone. Even the mighty king of the jungle cannot catch dinner if he just lies asleep—deer won’t walk into his mouth!',
+        anecdote: 'Pretend to be a big sleepy lion snoring loudly ("Zzz...") with your mouth open, waiting for a toy bunny to hop in. Obviously it doesn’t! We have to get up and try.'
+      },
+      {
+        id: 'subh-4',
+        category: 'subhashitam',
+        number: 'Subhashitam 4 of 12',
+        title: 'The Boastful Little Frog in the Well',
+        routine: 'playtime',
+        emoji: '🐸',
+        actionPrompt: 'Puff out your cheeks and go "Ribbit! Croak!" like a silly little frog!',
+        soundEffect: 'frog',
+        svg: SVGS.frogWell,
+        devanagari: 'तावद् गर्जति मण्डूकः कूपमाश्रित्य निर्भयः।\nयावत् करिकराकारः कृष्णसर्पो न विद्यते॥४॥',
+        enTranslit: 'Tāvad garjati maṇḍūkaḥ kūpamāśritya nirbhayaḥ |\nYāvat karikarākāraḥ kṛṣṇasarpo na vidyate || 4 ||',
+        bnTranslit: 'তাবদ্ গর্জতি মণ্ডূকঃ কূপমাশ্রিত্য নির্ভয়ঃ।\nযাবৎ করিকরাকারঃ কৃষ্ণসর্পো ন বিদ্যতে॥৪॥',
+        words: [
+          { skt: 'तावत् गर्जति (tāvat garjati)', mean: 'Roars/croaks until / ততক্ষণ গর্জন করে' },
+          { skt: 'मण्डूकः (maṇḍūkaḥ)', mean: 'Frog / ব্যাঙ' },
+          { skt: 'कूपमाश्रित्य (kūpamāśritya)', mean: 'Living in a well / কুয়োর আশ্রয়ে' },
+          { skt: 'निर्भयः (nirbhayaḥ)', mean: 'Fearless / নির্ভয়' },
+          { skt: 'करिकराकारः (karikarākāraḥ)', mean: 'Huge like an elephant trunk / হাতির শুঁড়ের মতো বড়' },
+          { skt: 'कृष्णसर्पः (kṛṣṇasarpaḥ)', mean: 'Black snake / কালো সাপ' }
+        ],
+        explanation: 'A little frog inside a small well croaks loudly thinking he rules the universe—until a giant snake appears! Lesson: Stay humble; the world is much bigger than our little puddle.',
+        anecdote: 'Make a loud silly frog croak ("Ribbit! Croak!") puffing out your chest like a tiny frog in a puddle who thinks he’s the biggest creature ever—until a giant whale swims by and he goes "eeep!"'
+      },
+      {
+        id: 'subh-5',
+        category: 'subhashitam',
+        number: 'Subhashitam 5 of 12',
+        title: 'Being a Curious, Caring Family Helper',
+        routine: 'morning',
+        emoji: '🏡',
+        actionPrompt: 'Point to your ears to listen well and your heart to love your family!',
+        soundEffect: 'chime',
+        svg: SVGS.familyShield,
+        devanagari: 'ऋणकर्ता पिता शत्रुर्माता च व्यभिचारिणी।\nभार्या रूपवती शत्रुः पुत्रः शत्रुरपण्डितः॥५॥',
+        enTranslit: 'Ṛṇakartā pitā śatrurmātā ca vyabhicāriṇī |\nBhāryā rūpavatī śatruḥ putraḥ śatrurapaṇḍitaḥ || 5 ||',
+        bnTranslit: 'ঋণকর্তা পিতা শত্রুর্মাতা চ ব্যভিচারিণী।\nভার্যা রূপবতী শত্রুঃ পুত্রঃ শত্রুরপণ্ডিতঃ॥৫॥',
+        words: [
+          { skt: 'ऋणकर्ता पिता (ṛṇakartā pitā)', mean: 'Father who leaves debts / ঋণগ্রস্ত পিতা' },
+          { skt: 'शत्रुः (śatruḥ)', mean: 'Enemy (harmful to peace) / শত্রু' },
+          { skt: 'पुत्रः अपण्डितः (putraḥ apaṇḍitaḥ)', mean: 'Uneducated/unwise child / অশিক্ষিত বা মূর্খ পুত্র' }
+        ],
+        explanation: 'This Chanakya Niti verse highlights family duty: reckless debt, unfaithfulness, vanity, and willful ignorance harm a household’s harmony—whereas responsibility and learning make a family flourish.',
+        anecdote: 'Focus on the last phrase (putraḥ śatrurapaṇḍitaḥ): a child who loves learning, listens kindly, and stays curious brings sunshine and peace to the whole home!'
+      },
+      {
+        id: 'subh-6',
+        category: 'subhashitam',
+        number: 'Subhashitam 6 of 12',
+        title: 'Lord Shiva’s Wild & Wonderful Animal Household!',
+        routine: 'playtime',
+        emoji: '🦚',
+        actionPrompt: 'Trumpet like Ganesha’s elephant trunk and moo like Nandi the bull!',
+        soundEffect: 'elephant',
+        svg: SVGS.shivaFamily,
+        devanagari: 'एका भार्या समररसिका निम्नगा च द्वितीया / पुत्रोऽप्येको द्विरदवदनः षण्मुखश्च द्वितीयः।\nनन्दी भृङ्गी च कपिवदनो वाहनं पुङ्गवेशः / स्मारं स्मारं स्वगृहचरितं भस्मदेहो महेशः॥६॥',
+        enTranslit: 'Ekā bhāryā samararasikā nimnagā ca dvitīyā / putro\'pyeko dviradavadanaḥ ṣaṇmukhaśca dvitīyaḥ |\nNandī bhṛṅgī ca kapivadano vāhanaṃ puṅgaveśaḥ / smāraṃ smāraṃ svagṛhacaritaṃ bhasmadeho maheśaḥ || 6 ||',
+        bnTranslit: 'একা ভার্যা সমররসিকা নিম্নগা চ দ্বিতীয়া / পুত্রোঽপ্যেকো দ্বিরদবদনঃ ষণ্মুখশ্চ দ্বিতীয়ঃ।\nনন্দী ভৃঙ্গী চ কপিবদনো বাহনং পুঙ্গবেশঃ / স্মারং স্মারং স্বগৃহচরিতং ভস্মদেহো মহেশঃ॥৬॥',
+        words: [
+          { skt: 'समररसिका (samararasikā)', mean: 'Warrior Goddess (Durga) / যুদ্ধপ্রিয় (দুর্গা)' },
+          { skt: 'निम्नगा (nimnagā)', mean: 'Flowing river (Ganga) / নদী (গঙ্গা)' },
+          { skt: 'द्विरदवदनः (dviradavadanaḥ)', mean: 'Elephant-faced (Ganesha) / গণেশ' },
+          { skt: 'षण्मुखः (ṣaṇmukhaḥ)', mean: 'Six-faced (Kartikeya) / কার্তিকেয়' },
+          { skt: 'पुङ्गवेशः (puṅgaveśaḥ)', mean: 'King of bulls (Nandi) / নন্দী ষাঁড়' },
+          { skt: 'महेशः (maheśaḥ)', mean: 'Lord Shiva / মহাদেব' }
+        ],
+        explanation: 'A playful, humorous verse about Lord Shiva’s lively family: warrior Durga, flowing river Ganga, elephant-faced Ganesha, six-faced Kartikeya, monkey-faced attendants, and Nandi the bull—all living together in cosmic harmony!',
+        anecdote: 'Toddlers love the animal parade in Shiva’s home: Ganesha with a long elephant trunk ("Toot!"), Kartikeya looking six ways, a monkey friend, and Nandi the bull going "Moo!"'
+      },
+      {
+        id: 'subh-7',
+        category: 'subhashitam',
+        number: 'Subhashitam 7 of 12',
+        title: 'Let Go of Heavy Worry & Smile!',
+        routine: 'bedtime',
+        emoji: '💖',
+        actionPrompt: 'Take a giant deep breath in... and blow all heavy worries away!',
+        soundEffect: 'warm',
+        svg: SVGS.happyHeart,
+        devanagari: 'चिता चिन्ता द्वयोर्मध्ये चिन्ता नाम गरीयसी।\nचिता दहति निर्जीवं चिन्ता प्राणसमं वपुः॥७॥',
+        enTranslit: 'Citā cintā dvayormadhye cintā nāma garīyasī |\nCitā dahati nirjīvaṃ cintā prāṇasamaṃ vapuḥ || 7 ||',
+        bnTranslit: 'চিতা চিন্তা দ্বয়োর্মধ্যে চিন্তা নাম গরীয়সী।\nচিতা দহতি নির্জীবং চিন্তা প্রাণসমং বপুঃ॥৭॥',
+        words: [
+          { skt: 'चिता (citā)', mean: 'Funeral pyre / চিতা' },
+          { skt: 'चिन्ता (cintā)', mean: 'Worry, anxiety / দুশ্চিন্তা' },
+          { skt: 'गरीयसी (garīyasī)', mean: 'Heavier, stronger / গুরুতর' },
+          { skt: 'दहति (dahati)', mean: 'Burns / পোড়ায়' },
+          { skt: 'प्राणसमं वपुः (prāṇasamaṃ vapuḥ)', mean: 'Living, breathing body / জীবন্ত শরীর' }
+        ],
+        explanation: 'One tiny dot separates Citā (pyre) from Cintā (worry). Worry is far heavier because while a pyre only touches what is lifeless, constant worry drains a living, breathing person from within.',
+        anecdote: 'Worrying and fussing makes our tummy feel heavy like carrying a big rock. When we take a deep breath and smile, our heart feels light as a feather!'
+      },
+      {
+        id: 'subh-8',
+        category: 'subhashitam',
+        number: 'Subhashitam 8 of 12',
+        title: '"Give Me, Give Me Again & Again!"',
+        routine: 'mealtime',
+        emoji: '🍪',
+        actionPrompt: 'Hold out both hands and laugh: "Dehi, dehi, punaḥ punaḥ!" (More! More!)',
+        soundEffect: 'pop',
+        svg: SVGS.moreCookie,
+        devanagari: 'अतिथिर्बालकश्चैव राजा भार्या तथैव च।\nअस्ति नास्ति न जानन्ति देहि देहि पुनः पुनः॥८॥',
+        enTranslit: 'Atithirbālakaścaiva rājā bhāryā tathaiva ca |\nAsti nāsti na jānanti dehi dehi punaḥ punaḥ || 8 ||',
+        bnTranslit: 'অতিথির্বালকশ্চৈব রাজা ভার্যা তথৈব চ।\nঅস্তি নাস্তি ন জানন্তি দেহি দেহি পুনঃ পুনঃ॥৮॥',
+        words: [
+          { skt: 'अतिथिः (atithiḥ)', mean: 'Guest / অতিথি' },
+          { skt: 'बालकः (bālakaḥ)', mean: 'Little child / ছোট শিশু' },
+          { skt: 'राजा (rājā)', mean: 'King / রাজা' },
+          { skt: 'अस्ति नास्ति (asti nāsti)', mean: 'Whether it exists or not / আছে কি নেই' },
+          { skt: 'देहि देहि पुनः पुनः (dehi dehi punaḥ punaḥ)', mean: 'Give! Give! Again & again! / দাও দাও বারবার!' }
+        ],
+        explanation: 'A witty observation: a guest, a small child, a king, and a spouse never worry about whether the jar is full or empty—they cheerfully keep asking, "Give me, give me, again and again!"',
+        anecdote: 'Tickle him on "Dehi, dehi, punaḥ punaḥ!" Because bālakaḥ (a little boy!) is right there in the verse—just like when he asks for "More stories! More cookies!"'
+      },
+      {
+        id: 'subh-9',
+        category: 'subhashitam',
+        number: 'Subhashitam 9 of 12',
+        title: 'Look & Think Carefully Before You Leap!',
+        routine: 'playtime',
+        emoji: '🦉',
+        actionPrompt: 'Make big owl eyes with your fingers and look carefully all around!',
+        soundEffect: 'chime',
+        svg: SVGS.carefulStep,
+        devanagari: 'यौवनं धनसम्पत्तिः प्रभुत्वमविवेकिता।\nएकैकमप्यनर्थाय किमु यत्र चतुष्टयम्॥९॥',
+        enTranslit: 'Yauvanaṃ dhanasampattiḥ prabhutvamavivekitā |\nEkaikamapyanarthāya kimu yatra catuṣṭayam || 9 ||',
+        bnTranslit: 'যৌবনং ধনসম্পত্তিঃ প্রভুত্বমবিবেকিতা।\nএকৈকমপ্যনর্থায় কিমু যত্র চতুষ্টয়ম্॥৯॥',
+        words: [
+          { skt: 'यौवनम् (yauvanam)', mean: 'Youth / যৌবন' },
+          { skt: 'धनसम्पत्तिः (dhanasampattiḥ)', mean: 'Wealth / ধনসম্পদ' },
+          { skt: 'प्रभुत्वम् (prabhutvam)', mean: 'Power / ক্ষমতা' },
+          { skt: 'अविवेकिता (avivekitā)', mean: 'Thoughtlessness / অবিবেচনা' },
+          { skt: 'अनर्थाय (anarthāya)', mean: 'Leads to trouble / বিপদের কারণ' }
+        ],
+        explanation: 'Youth, wealth, power, and lack of wisdom—even one alone can cause trouble without good judgment, let alone all four together! Lesson: Pair energy and strength with wise, careful thinking.',
+        anecdote: 'Even if you have big muscles and can run super fast, if you don’t stop and look carefully before running, you might bump your toe! Thinking carefully keeps us safe.'
+      },
+      {
+        id: 'subh-10',
+        category: 'subhashitam',
+        number: 'Subhashitam 10 of 12',
+        title: 'True Friends Stay in Every Season',
+        routine: 'playtime',
+        emoji: '🐶',
+        actionPrompt: 'Give a warm friendly wave and hug to your best buddy!',
+        soundEffect: 'warm',
+        svg: SVGS.trueFriends,
+        devanagari: 'खादितुं प्राप्यते यावत् तावदेव हि बन्धुता।\nशिशिरे पद्मिनीं भृङ्गः कटाक्षेणापि नेक्षते॥१०॥',
+        enTranslit: 'Khādituṃ prāpyate yāvat tāvadeva hi bandhutā |\nŚiśire padminīṃ bhṛṅgaḥ kaṭākṣeṇāpi nekṣate || 10 ||',
+        bnTranslit: 'খাদিতুং প্রাপ্যতে যাবৎ তাবদেব হি বন্ধুতা।\nশিশিরে পদ্মিনীং ভৃঙ্গঃ কটাক্ষেণাপি নেক্ষতে॥১০॥',
+        words: [
+          { skt: 'खादितुम् प्राप्यते (khāditum prāpyate)', mean: 'Food/gain is received / খাওয়ার জন্য পাওয়া যায়' },
+          { skt: 'बन्धुता (bandhutā)', mean: 'Friendship / বন্ধুত্ব' },
+          { skt: 'शिशिरे (śiśire)', mean: 'In winter / শীতকালে' },
+          { skt: 'पद्मिनीम् भृङ्गः (padminīm bhṛṅgaḥ)', mean: 'Bee at the lotus / পদ্মগাছে ভ্রমর' },
+          { skt: 'कटाक्षेणापि नेक्षते (kaṭākṣeṇāpi nekṣate)', mean: 'Doesn’t even glance / আড়চোখেও তাকায় না' }
+        ],
+        explanation: 'Fair-weather friends only stick around while they get treats, just like a bee that visits the lotus in summer but ignores it in winter. True friendship lasts through all seasons.',
+        anecdote: 'Compare a puppy who only visits when you hold a biscuit versus a real best friend (Mama, Papa, or his buddy) who loves playing with him even when there are no treats!'
+      },
+      {
+        id: 'subh-11',
+        category: 'subhashitam',
+        number: 'Subhashitam 11 of 12',
+        title: 'Outgrowing Tiny Onesies (Bhagavad Gita 2.22)',
+        routine: 'bedtime',
+        emoji: '👕',
+        actionPrompt: 'Pretend to put on a cozy new big-boy jacket—same sweet you inside!',
+        soundEffect: 'chime',
+        svg: SVGS.newClothes,
+        devanagari: 'वासांसि जीर्णानि यथा विहाय , नवानि गृह्णाति नरोऽपराणि।\nतथा शरीराणि विहाय जीर्णा-न्यन्यानि संयाति नवानि देही॥११॥',
+        enTranslit: 'Vāsāṃsi jīrṇāni yathā vihāya, navāni gṛhṇāti naro\'parāṇi |\nTathā śarīrāṇi vihāya jīrṇā-nyanyāni saṃyāti navāni dehī || 11 ||',
+        bnTranslit: 'বাসাংসি জীর্ণানি যথা বিহায় , নবানি গৃহ্ণাতি নরোঽপরাণি।\nতথা শরীরাণি বিহায় জীর্ণা-ন্যন্যানি সংযাতি নবানি দেহী॥১১॥',
+        words: [
+          { skt: 'वासांसि जीर्णानि (vāsāṃsi jīrṇāni)', mean: 'Worn-out clothes / পুরনো জামাকাপড়' },
+          { skt: 'विहाय (vihāya)', mean: 'Discarding / ত্যাগ করে' },
+          { skt: 'नवानि गृह्णाति (navāni gṛhṇāti)', mean: 'Puts on new ones / নতুন গ্রহণ করে' },
+          { skt: 'शरीराणि (śarīrāṇi)', mean: 'Bodies / শরীর' },
+          { skt: 'देही (dehī)', mean: 'The eternal soul / আত্মা' }
+        ],
+        explanation: 'Just as a person takes off old, worn-out clothes and puts on fresh new ones, the eternal soul (Dehī) leaves behind an old body and enters a brand-new one.',
+        anecdote: 'When you outgrow your tiny baby onesies that got too small and tight, you take them off and put on a big-boy shirt—but you are still the exact same sweet boy inside!'
+      },
+      {
+        id: 'subh-12',
+        category: 'subhashitam',
+        number: 'Subhashitam 12 of 12',
+        title: 'Planting Sweet Mango Seeds (Law of Karma)',
+        routine: 'mealtime',
+        emoji: '🥭',
+        actionPrompt: 'Pretend to plant a tiny mango seed, water it, and eat a juicy mango!',
+        soundEffect: 'sparkle',
+        svg: SVGS.mangoSeedKarma,
+        devanagari: 'अवश्यमेव भोक्तव्यं कृतं कर्म शुभाशुभम्।\nनाभुक्तं क्षीयते कर्म कल्पकोटिशतैरपि॥१२॥',
+        enTranslit: 'Avaśyameva bhoktavyaṃ kṛtaṃ karma śubhāśubham |\nNābhuktaṃ kṣīyate karma kalpakoṭiśatairapi || 12 ||',
+        bnTranslit: 'অবশ্যমেব ভোক্তব্যং কৃতং কর্ম শুভাশুভম্।\nনাভুক্তং ক্ষীয়তে কর্ম কল্পকোটিশতৈরপি॥১২॥',
+        words: [
+          { skt: 'अवश्यमेव भोक्तव्यम् (avaśyameva bhoktavyaṃ)', mean: 'Inevitably experienced / অবশ্যই ভোগ করতে হয়' },
+          { skt: 'कृतं कर्म (kṛtaṃ karma)', mean: 'Action performed / কৃত কর্ম' },
+          { skt: 'शुभाशुभम् (śubhāśubham)', mean: 'Good or bad / ভালো বা মন্দ' },
+          { skt: 'न क्षीयते (na kṣīyate)', mean: 'Does not vanish / ক্ষয় হয় না' }
+        ],
+        explanation: 'Every action we perform—good or bad—brings its natural result. Therefore, choosing kindness and good deeds always brings sweetness back into our lives.',
+        anecdote: 'If you plant a sweet mango seed, you always get sweet mangoes; if you plant a sour lemon seed, you get sour lemons! Every kind act is a sweet mango seed.'
+      },
+
+      // ==================== DAILY ROUTINE & PEACE MANTRAS ====================
+      {
+        id: 'daily-1',
+        category: 'daily',
+        number: 'Morning Palm Mantra',
+        title: 'Karāgre Vasate Lakṣmīḥ (Magic in My Hands)',
+        routine: 'morning',
+        emoji: '👐',
+        actionPrompt: 'Look closely at both little palms right after waking up and kiss them!',
+        soundEffect: 'chime',
+        svg: SVGS.morningPalms,
+        devanagari: 'कराग्रे वसते लक्ष्मीः करमध्ये सरस्वती।\nकरमूले तु गोविन्दः प्रभाते करदर्शनम्॥',
+        enTranslit: 'Karāgre vasate lakṣmīḥ karamadhye sarasvatī |\nKaramūle tu govindaḥ prabhāte karadarśanam ||',
+        bnTranslit: 'করাগ্রে বসতে লক্ষ্মীঃ করমধ্যে সরস্বতী।\nকরমূলে তু গোবিন্দঃ প্রভাতে করদর্শনম্॥',
+        words: [
+          { skt: 'कराग्रे (karāgre)', mean: 'At the fingertips / হাতের আঙুলের ডগায়' },
+          { skt: 'लक्ष्मीः (lakṣmīḥ)', mean: 'Prosperity, grace / লক্ষ্মী' },
+          { skt: 'करमध्ये (karamadhye)', mean: 'In the middle of the palm / হাতের তালুর মাঝে' },
+          { skt: 'सरस्वती (sarasvatī)', mean: 'Knowledge & art / সরস্বতী' },
+          { skt: 'करमूले (karamūle)', mean: 'At the base of the hand / হাতের মূলে' },
+          { skt: 'प्रभाते करदर्शनम् (prabhāte karadarśanam)', mean: 'Looking at palms at dawn / সকালে হাত দর্শন' }
+        ],
+        explanation: 'At the tips of my hands lives Prosperity, in my palms lives Wisdom, and at the base lives Divine Strength. Looking at our hands each morning reminds us that our own effort shapes our day.',
+        anecdote: 'Make this his very first waking ritual in bed! Open both little hands like a book, chant slowly, and gently touch his palms to his eyes and cheeks.'
+      },
+      {
+        id: 'daily-2',
+        category: 'daily',
+        number: 'Stepping on Earth Mantra',
+        title: 'Samudra-Vasane Devi (Thank You, Mother Earth)',
+        routine: 'morning',
+        emoji: '🌏',
+        actionPrompt: 'Touch the floor gently with your fingertips and say "Thank you, Earth!"',
+        soundEffect: 'warm',
+        svg: SVGS.earthLove,
+        devanagari: 'समुद्रवसने देवि पर्वतस्तनमण्डले।\nविष्णुपत्नि नमस्तुभ्यं पादस्पर्शं क्षमस्व मे॥',
+        enTranslit: 'Samudravasane devi parvatastanamaṇḍale |\nViṣṇupatni namastubhyaṃ pādasparśaṃ kṣamasva me ||',
+        bnTranslit: 'সমুদ্রবসনে দেবি পর্বতস্তনমণ্ডলে।\nবিষ্ণুপত্নি নমস্তুভ্যং পাদস্পর্শং ক্ষমস্ব মে॥',
+        words: [
+          { skt: 'समुद्रवसने (samudravasane)', mean: 'Clothed in oceans / সমুদ্রবসনা' },
+          { skt: 'पर्वतस्तनमण्डले (parvatastanamaṇḍale)', mean: 'Adorned with mountains / পর্বতমালায় শোভিতা' },
+          { skt: 'नमस्तुभ्यम् (namastubhyam)', mean: 'Salutations to you / তোমাকে প্রণাম' },
+          { skt: 'पादस्पर्शं क्षमस्व मे (pādasparśaṃ kṣamasva me)', mean: 'Forgive my stepping on you / পা স্পর্শ করার জন্য ক্ষমা করো' }
+        ],
+        explanation: 'O Mother Earth, wearing the blue oceans as your garment and crowned with mountains, I bow to you and ask your blessing as I place my feet upon you today.',
+        anecdote: 'Before hopping off the bed in the morning, touch the floor with one hand and touch your forehead—teaching gratitude for the ground, trees, and oceans that hold us.'
+      },
+      {
+        id: 'daily-3',
+        category: 'daily',
+        number: 'Mealtime Gratitude',
+        title: 'Annapūrṇe Sadāpūrṇe (Blessing Our Food)',
+        routine: 'mealtime',
+        emoji: '🍚',
+        actionPrompt: 'Join palms together ("Namaste!") over your warm plate before the first bite!',
+        soundEffect: 'chime',
+        svg: SVGS.foodVsSkill,
+        devanagari: 'अन्नपूर्णे सदापूर्णे शङ्करप्राणवल्लभे।\nज्ञानवैराग्यसिद्ध्यर्थं भिक्षां देहि च पार्वति॥',
+        enTranslit: 'Annapūrṇe sadāpūrṇe śaṅkaraprāṇavallabhe |\nJñānavairāgyasiddhyarthaṃ bhikṣāṃ dehi ca pārvati ||',
+        bnTranslit: 'অন্নপূর্ণে সদাপূর্ণে শঙ্করপ্রাণবল্লভে।\nজ্ঞানবৈরাগ্যসিদ্ধ্যর্থং ভিক্ষাং দেহি চ পার্বতি॥',
+        words: [
+          { skt: 'अन्नपूर्णे (annapūrṇe)', mean: 'Goddess of nourishment / অন্নপূর্ণা' },
+          { skt: 'सदापूर्णे (sadāpūrṇe)', mean: 'Ever-full, abundant / সর্বদা পরিপূর্ণা' },
+          { skt: 'ज्ञानसिद्ध्यर्थम् (jñānasiddhyartham)', mean: 'For the sake of wisdom / জ্ঞান লাভের জন্য' },
+          { skt: 'भिक्षां देहि (bhikṣāṃ dehi)', mean: 'Grant nourishment / অন্ন দান করো' }
+        ],
+        explanation: 'O Mother Annapurna, ever abundant source of nourishment, bless this meal so that it gives us health, strength, and clear wisdom.',
+        anecdote: 'Before eating, thank the sun, the rain clouds, the farmers, and Mama/Papa’s cooking hands that brought yummy food to the bowl!'
+      },
+      {
+        id: 'daily-4',
+        category: 'daily',
+        number: 'Evening Lamp Mantra',
+        title: 'Asato Mā Sadgamaya (From Darkness to Light)',
+        routine: 'bedtime',
+        emoji: '🪔',
+        actionPrompt: 'Light a diya or switch on the evening lamp together and watch the warm glow!',
+        soundEffect: 'sparkle',
+        svg: SVGS.lampLight,
+        devanagari: 'असतो मा सद्गमय।\nतमसो मा ज्योतिर्गमय।\nमृत्योर्मा अमृतं गमय।\nॐ शान्तिः शान्तिः शान्तिः॥',
+        enTranslit: 'Asato mā sadgamaya |\nTamaso mā jyotirgamaya |\nMṛtyormā amṛtaṃ gamaya |\nOṃ śāntiḥ śāntiḥ śāntiḥ ||',
+        bnTranslit: 'অসতো মা সদ্গময়।\nতমসো মা জ্যোতির্গময়।\nমৃত্যোর্মা অমৃতং গময়।\nওঁ শান্তিঃ শান্তিঃ শান্তিঃ॥',
+        words: [
+          { skt: 'असतो मा सद्गमय (asato mā sadgamaya)', mean: 'Lead me from untruth to truth / অসৎ থেকে সত্যে নিয়ে চলো' },
+          { skt: 'तमसो मा ज्योतिर्गमय (tamaso mā jyotirgamaya)', mean: 'From darkness to light / অন্ধকার থেকে আলোয় নিয়ে চলো' },
+          { skt: 'मृत्योर्मा अमृतम् (mṛtyormā amṛtam)', mean: 'From fear/mortality to eternal joy / মৃত্যু থেকে অমৃতে' },
+          { skt: 'शान्तिः (śāntiḥ)', mean: 'Peace / শান্তি' }
+        ],
+        explanation: 'From the Bṛhadāraṇyaka Upaniṣad: Lead me from what is unreal to what is true, from darkness to light, and from fear to eternal peace.',
+        anecdote: 'Chant this at dusk when turning on lights or lighting an evening lamp—showing how one tiny flame chases away a whole room of darkness!'
+      },
+      {
+        id: 'daily-5',
+        category: 'daily',
+        number: 'Universal Peace Prayer',
+        title: 'Sarve Bhavantu Sukhinaḥ (May Everyone Be Happy)',
+        routine: 'bedtime',
+        emoji: '🕊️',
+        actionPrompt: 'Send a giant flying kiss to puppies, birds, trees, and people everywhere!',
+        soundEffect: 'warm',
+        svg: SVGS.helpingHands,
+        devanagari: 'सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः।\nसर्वे भद्राणि पश्यन्तु मा कश्चिद् दुःखभाग्भवेत्॥',
+        enTranslit: 'Sarve bhavantu sukhinaḥ sarve santu nirāmayāḥ |\nSarve bhadrāṇi paśyantu mā kaścid duḥkhabhāgbhavet ||',
+        bnTranslit: 'সর্বে ভবন্তু সুখিনঃ সর্বে সন্তু নিরাময়াঃ।\nসর্বে ভদ্রাণি পশ্যন্তু মা কশ্চিদ্ দুঃখভাগ্ভবেৎ॥',
+        words: [
+          { skt: 'सर्वे भवन्तु सुखिनः (sarve bhavantu sukhinaḥ)', mean: 'May all be happy / সকলে সুখী হোক' },
+          { skt: 'निरामयाः (nirāmayāḥ)', mean: 'Free from illness / নীরোগ বা সুস্থ হোক' },
+          { skt: 'भद्राणि पश्यन्तु (bhadrāṇi paśyantu)', mean: 'See goodness / মঙ্গল দর্শন করুক' },
+          { skt: 'मा कश्चिद् दुःखभाग्भवेत् (mā kaścid duḥkhabhāgbhavet)', mean: 'May none suffer sorrow / কেউ যেন দুঃখ না পায়' }
+        ],
+        explanation: 'May every living being everywhere be happy and healthy; may everyone experience goodness, and may no one suffer sorrow.',
+        anecdote: 'At bedtime, name everyone he loves—Mama, Papa, Grandma, the neighborhood puppy, the birds outside—and wish them all "Sarve Bhavantu Sukhinaḥ!"'
+      },
+
+      // ==================== PANCHATANTRA & EPIC MINI-STORIES ====================
+      {
+        id: 'story-1',
+        category: 'stories',
+        number: 'Panchatantra Tale 1',
+        title: 'The Doves Who Flew Together (Unity Is Strength)',
+        routine: 'playtime',
+        emoji: '🕊️',
+        actionPrompt: 'Flap your wings together with Mama & Papa—1, 2, 3, UP we fly!',
+        soundEffect: 'chime',
+        svg: SVGS.dovesNet,
+        devanagari: 'अल्पानामपि वस्तूनां संहतिः कार्यसाधिका।\nतृणैर्गुणत्वमापन्नैर्बध्यन्ते मत्तदन्तिनः॥',
+        enTranslit: 'Alpānāmapi vastūnāṃ saṃhatiḥ kāryasādhikā |\nTṛṇairguṇatvamāpannairbadhyante mattadantinaḥ ||',
+        bnTranslit: 'অল্পানামপি বস্তূনাং সংহতিঃ কার্যসাধিকা।\nতৃণৈর্গুণত্বমাপন্নৈর্বধ্যন্তে মত্তদন্তিনঃ॥',
+        words: [
+          { skt: 'अल्पानाम् अपि (alpānām api)', mean: 'Even of small things / ছোট ছোট জিনিসেরও' },
+          { skt: 'संहतिः (saṃhatiḥ)', mean: 'Unity, togetherness / একতা বা সংহতি' },
+          { skt: 'कार्यसाधिका (kāryasādhikā)', mean: 'Accomplishes great tasks / বড় কাজ সফল করে' },
+          { skt: 'तृणैः (tṛṇaiḥ)', mean: 'By blades of grass (woven into rope) / ঘাসের তৈরি দড়ি দিয়ে' }
+        ],
+        explanation: 'Even small beings achieve giant things when united! Just as thin blades of grass braided into a rope can hold a mighty elephant, teamwork makes us strong.',
+        anecdote: 'Story: A flock of little doves got trapped under a hunter’s net. Instead of pulling in different directions, their leader counted "1, 2, 3!" and ALL the doves flapped upward together, carrying the whole net into the sky to safety!'
+      },
+      {
+        id: 'story-2',
+        category: 'stories',
+        number: 'Panchatantra Tale 2',
+        title: 'The Clever Monkey & The Crocodile',
+        routine: 'playtime',
+        emoji: '🐒',
+        actionPrompt: 'Giggle like a clever monkey hopping safely back up the jamun tree!',
+        soundEffect: 'pop',
+        svg: SVGS.monkeyCroc,
+        devanagari: 'प्रत्युत्पन्नमतिः यस्तु स नरो न विनश्यति।\nबुद्धिर्यस्य बलं तस्य निर्बुद्धेस्तु कुतो बलम्॥',
+        enTranslit: 'Pratyutpannamatiḥ yastu sa naro na vinaśyati |\nBuddhiryasya balaṃ tasya nirbuddhestu kuto balam ||',
+        bnTranslit: 'প্রত্যুৎপন্নমতিঃ যস্তু স নরো ন বিনশ্যতি।\nবুদ্ধির্যস্য বলং তস্য নির্বুদ্ধেস্তু কুতো বলম্॥',
+        words: [
+          { skt: 'प्रत्युत्पन्नमतिः (pratyutpannamatiḥ)', mean: 'Quick-witted, calm thinking / উপস্থিত বুদ্ধিসম্পন্ন' },
+          { skt: 'बुद्धिर्यस्य बलं तस्य (buddhiryasya balaṃ tasya)', mean: 'Whose wisdom, his strength / যার বুদ্ধি আছে তারই বল আছে' }
+        ],
+        explanation: 'A person with calm, quick thinking overcomes any tricky situation. True strength comes from a peaceful, clever mind rather than big muscles alone.',
+        anecdote: 'Story: A crocodile gave his monkey friend a ride across the river, then admitted he wanted the monkey’s sweet heart! Staying calm, the monkey said, "Oh silly friend, I left my heart hanging back on the jamun tree! Swim back so I can fetch it!" Once on shore, the monkey hopped right up the tree!'
+      },
+      {
+        id: 'story-3',
+        category: 'stories',
+        number: 'Epic Character Story',
+        title: 'Little Ganesha Circles His Parents',
+        routine: 'bedtime',
+        emoji: '🐘',
+        actionPrompt: 'Walk in a happy circle around Mama and Papa and give them a big hug!',
+        soundEffect: 'warm',
+        svg: SVGS.ganeshaParents,
+        devanagari: 'माता पिता गुरुर्देवः सर्वतीर्थमयाः स्मृताः।\nतस्मात् सर्वप्रयत्नेन पूजयेत् पितरौ सदा॥',
+        enTranslit: 'Mātā pitā gururdevaḥ sarvatīrthamayāḥ smṛtāḥ |\nTasmāt sarvaprayatnena pūjayet pitarau sadā ||',
+        bnTranslit: 'মাতা পিতা গুরুর্দেবঃ সর্বতীর্থময়াঃ স্মৃতাঃ।\nতস্মাৎ সর্বপ্রযত্নেন পূজয়েৎ পিতরৌ সদা॥',
+        words: [
+          { skt: 'माता पिता (mātā pitā)', mean: 'Mother and Father / মা ও বাবা' },
+          { skt: 'सर्वतीर्थमयाः (sarvatīrthamayāḥ)', mean: 'Containing all sacred places / সকল তীর্থের সমান' },
+          { skt: 'पितरौ (pitarau)', mean: 'Parents / পিতামাতা' }
+        ],
+        explanation: 'Mother and Father embody all sacred journeys and blessings in the world. Loving and honoring them brings the highest wisdom.',
+        anecdote: 'Story: Kartikeya hopped on his fast peacock to race around the whole wide world, while little Ganesha calmly walked in a circle around his Mama (Parvati) and Papa (Shiva), saying, "You are my whole world!"'
+      },
+
+      // ==================== BENGALI GEMS (বাংলা মণিমাণিক্য) ====================
+      {
+        id: 'ben-1',
+        category: 'bengali',
+        number: 'Rabindranath Tagore (শিশু)',
+        title: 'Talgaach — The Palm Tree Who Wished to Fly',
+        routine: 'bedtime',
+        emoji: '🌴',
+        actionPrompt: 'Stand on tiptoes stretching your arms like palm leaves fluttering in the wind!',
+        soundEffect: 'warm',
+        svg: SVGS.palmTreeFlying,
+        devanagari: 'তালগাছ এক পায়ে দাঁড়িয়ে\nসব গাছ ছাড়িয়ে\nউঁকি মারে আকাশে।\nমনে সাধ কালো মেঘ ফুঁড়ে যায়,\nএকেবারে উড়ে যায়—\nকোথা পাবে পাখা সে?',
+        enTranslit: 'Tālgāch ek pāye dāṅṛiye,\nSab gāch chāṛiye\nUṅki māre ākāśe |\nMane sādh kālo megh phuṅṛe jāy,\nEkebāre uṛe jāy—\nKothā pābe pākhā se?',
+        bnTranslit: 'তালগাছ এক পায়ে দাঁড়িয়ে, সব গাছ ছাড়িয়ে উঁকি মারে আকাশে। (রবীন্দ্রনাথ ঠাকুর)',
+        words: [
+          { skt: 'তালগাছ (Tālgāch)', mean: 'Palm tree' },
+          { skt: 'এক পায়ে দাঁড়িয়ে (ek pāye dāṅṛiye)', mean: 'Standing on one foot' },
+          { skt: 'উঁকি মারে আকাশে (uṅki māre ākāśe)', mean: 'Peeking into the sky' },
+          { skt: 'পাখা (pākhā)', mean: 'Wings' }
+        ],
+        explanation: 'Tagore’s beloved poem from Shishu: A tall palm tree stands on one leg peeking above all the other trees, wishing its fluttering leaves were wings so it could fly into the clouds—yet when the wind stops, it lovingly returns to Mother Earth.',
+        anecdote: 'Stand on one foot together like a tall palm tree! Flutter your fingers like leaves trying to fly into the clouds, then settle softly back down onto Mama Earth’s lap.'
+      },
+      {
+        id: 'ben-2',
+        category: 'bengali',
+        number: 'Kazi Nazrul Islam',
+        title: 'Khuku o Kathbirali — The Girl & The Squirrel',
+        routine: 'mealtime',
+        emoji: '🐿️',
+        actionPrompt: 'Twitch your nose and nibble an imaginary guava like a cheeky little squirrel!',
+        soundEffect: 'pop',
+        svg: SVGS.squirrelGuava,
+        devanagari: 'কাঠবিড়ালি! কাঠবিড়ালি! পেয়ারা তুমি খাও?\nগুড়-মুড়ি খাও? দুধ-ভাত খাও? বাতাবি নেবু? লাউ?\nবেড়াল-বাচ্চা? কুকুর-ছানা? তাও—\nডাইনি তুমি হোঁৎকা পেটুক,\nখাও একা পাও যেথায় যেটুক!',
+        enTranslit: 'Kāṭhbiṛāli! Kāṭhbiṛāli! Peyārā tumi khāo?\nGuṛ-muṛi khāo? Dudh-bhāt khāo? Bātābi nebu? Lāu?\nBeṛāl-bāccā? Kukur-chānā? Tāo—\nḌāini tumi hoṅtkā peṭuk,\nKhāo ekā pāo jethāy jeṭuk!',
+        bnTranslit: 'কাঠবিড়ালি! কাঠবিড়ালি! পেয়ারা তুমি খাও? (কাজী নজরুল ইসলাম)',
+        words: [
+          { skt: 'কাঠবিড়ালি (Kāṭhbiṛāli)', mean: 'Squirrel' },
+          { skt: 'পেয়ারা (Peyārā)', mean: 'Guava' },
+          { skt: 'দুধ-ভাত (Dudh-bhāt)', mean: 'Milk and rice' },
+          { skt: 'কুকুর-ছানা (Kukur-chānā)', mean: 'Little puppy' }
+        ],
+        explanation: 'Kazi Nazrul Islam’s playful, bouncy dialogue where a little child chatters with a cheeky squirrel eating guavas in the garden, asking if she shares her snacks!',
+        anecdote: 'Recite this during snack time! Ask your son in the same bouncy rhythm if he wants guavas, milk-rice, or berries—and remind him to share one bite with Mama/Papa!'
+      },
+      {
+        id: 'ben-3',
+        category: 'bengali',
+        number: 'Kazi Nazrul Islam (প্রভাতী)',
+        title: 'Bhor Holo Dor Kholo — Wake Up, Little Sunshine!',
+        routine: 'morning',
+        emoji: '🐦',
+        actionPrompt: 'Knock gently on the bedroom door and chirp like a morning bulbul bird!',
+        soundEffect: 'chime',
+        svg: SVGS.morningPalms,
+        devanagari: 'ভোর হলো দোর খোলো খুকুমণি ওঠ রে!\nঐ ডাকে জুঁই-শাখে ফুল-খুকি ছোট রে!\nখুকুমণি ওঠ রে!\nরবি মামা দেয় হামা গায়ে রাঙা জামা ঐ,\nদারোয়ান গায় গান শোনো ওই, “রামো হৈ!”',
+        enTranslit: 'Bhor holo dor kholo khukumaṇi oṭho re!\nOi ḍāke juṅi-śākhe phul-khuki choṭo re!\nKhukumaṇi oṭho re!\nRabi māmā dey hāmā gāye rāṅgā jāmā oi...',
+        bnTranslit: 'ভোর হলো দোর খোলো খুকুমণি ওঠ রে! (কাজী নজরুল ইসলাম)',
+        words: [
+          { skt: 'ভোর হলো (Bhor holo)', mean: 'Dawn has arrived' },
+          { skt: 'দোর খোলো (dor kholo)', mean: 'Open the door' },
+          { skt: 'খুকুমণি ওঠ রে (khukumaṇi oṭho re)', mean: 'Wake up, little darling!' },
+          { skt: 'রবি মামা (Rabi māmā)', mean: 'Uncle Sun' }
+        ],
+        explanation: 'A joyful morning wake-up song welcoming the dawn, jasmine blossoms, Uncle Sun ("Rabi Mama") wearing a golden-red coat, and singing morning birds.',
+        anecdote: 'Sing this softly while opening the curtains every morning to greet "Rabi Mama" (Uncle Sun) together!'
+      },
+      {
+        id: 'ben-4',
+        category: 'bengali',
+        number: 'Rabindranath Tagore (গীতবিতান)',
+        title: 'Ānandadhārā Bahiche Bhubane — Stream of Joy',
+        routine: 'bedtime',
+        emoji: '✨',
+        actionPrompt: 'Sway gently side-to-side like golden moonlight dancing on river waves!',
+        soundEffect: 'warm',
+        svg: SVGS.happyHeart,
+        devanagari: 'আনন্দধারা বহিছে ভুবনে,\nদিনরজনী কত অমৃতরস উথলি যায় অনন্ত গগনে।\nপান করে রবি শশী অঞ্জলি ভরিয়া—\nসদা দীপ্ত রহে অক্ষয় জ্যোতি—\nনিত্য পূর্ণ ধরা জীবনে কিরণে॥',
+        enTranslit: 'Ānandadhārā bahiche bhubane,\nDinarajanī kata amṛtarasa uthali jāy ananta gagane |\nPān kare rabi śaśī añjali bhariyā—\nSadā dīpta rahe akṣaya jyoti—\nNitya pūrṇa dharā jībane kiraṇe ||',
+        bnTranslit: 'আনন্দধারা বহিছে ভুবনে, দিনরজনী কত অমৃতরস উথলি যায় অনন্ত গগনে। (রবীন্দ্রনাথ ঠাকুর)',
+        words: [
+          { skt: 'আনন্দধারা (Ānandadhārā)', mean: 'Stream of pure joy' },
+          { skt: 'বহিছে ভুবনে (bahiche bhubane)', mean: 'Flows across the universe' },
+          { skt: 'রবি শশী (rabi śaśī)', mean: 'The Sun and the Moon' },
+          { skt: 'অক্ষয় জ্যোতি (akṣaya jyoti)', mean: 'Undying light' }
+        ],
+        explanation: 'Tagore’s transcendent hymn: A river of joy flows endlessly through the universe day and night; the sun and moon drink from it, filling the earth with life and radiant light.',
+        anecdote: 'Hum this gentle melody while rocking him before sleep—letting him feel wrapped in the same warm light as the moon and stars.'
+      }
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION STATE & PERSISTENCE
+    // =========================================================================
+    let state = {
+      mode: 'toddler', // 'toddler' or 'parent'
+      activeCategory: 'home',
+      searchQuery: '',
+      routineFilter: null,
+      favorites: JSON.parse(localStorage.getItem('wisdom_favorites') || '["vidya-1", "loka-0", "subh-3", "daily-1"]'),
+      starsEarned: parseInt(localStorage.getItem('wisdom_stars') || '1', 10),
+      modalItemId: null,
+      beatPlaying: false,
+      beatInterval: null,
+      audioCtx: null
+    };
+
+    // =========================================================================
+    // 4. WEB AUDIO API GENTLE SOUND EFFECTS & CHANT BEAT (Zero external audio)
+    // =========================================================================
+    function getAudioContext() {
+      if (!state.audioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) state.audioCtx = new AudioCtx();
+      }
+      if (state.audioCtx && state.audioCtx.state === 'suspended') {
+        state.audioCtx.resume();
+      }
+      return state.audioCtx;
+    }
+
+    function playGentleSound(type = 'chime') {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'chime' || type === 'sparkle') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.25); // G5
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+          osc.start(now);
+          osc.stop(now + 0.6);
+        } else if (type === 'warm') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(392.00, now); // G4
+          osc.frequency.exponentialRampToValueAtTime(493.88, now + 0.35); // B4
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+          osc.start(now);
+          osc.stop(now + 0.7);
+        } else if (type === 'roar' || type === 'elephant') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.linearRampToValueAtTime(95, now + 0.45);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+          osc.start(now);
+          osc.stop(now + 0.5);
+        } else if (type === 'frog' || type === 'pop') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(260, now);
+          osc.frequency.exponentialRampToValueAtTime(540, now + 0.15);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        } else {
+          // buzz
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(245, now + 0.3);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        }
+      } catch (e) {
+        // Ignore audio errors if blocked
+      }
+    }
+
+    function toggleRhythmBeat() {
+      const btn = document.getElementById('btnBeat');
+      const icon = document.getElementById('beatIcon');
+      if (state.beatPlaying) {
+        clearInterval(state.beatInterval);
+        state.beatPlaying = false;
+        btn.classList.remove('beat-active', 'bg-peacock', 'text-white');
+        btn.classList.add('bg-mintSoft', 'text-indigoDeep');
+        icon.textContent = '🥁';
+        showToast('Chant rhythm beat paused', '⏸️');
+      } else {
+        state.beatPlaying = true;
+        btn.classList.add('beat-active', 'bg-peacock', 'text-white');
+        btn.classList.remove('bg-mintSoft', 'text-indigoDeep');
+        icon.textContent = '🎶';
+        showToast('Gentle 4-beat chanting rhythm started!', '🥁');
+        let step = 0;
+        const playTick = () => {
+          try {
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.type = 'sine';
+            // Accent beat 1 (higher tabla-like tone), softer beats 2,3,4
+            osc.frequency.setValueAtTime(step % 4 === 0 ? 330 : 220, now);
+            gain.gain.setValueAtTime(step % 4 === 0 ? 0.14 : 0.07, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+            osc.start(now);
+            osc.stop(now + 0.15);
+            step++;
+          } catch (e) {}
+        };
+        playTick();
+        state.beatInterval = setInterval(playTick, 750);
+      }
+    }
+
+    // Text-to-Speech Read Aloud Helper
+    function speakText(text, langHint = 'en-IN') {
+      if (!('speechSynthesis' in window)) {
+        showToast('Read-aloud is not supported in this browser.', '🔊');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const cleanText = text.replace(/\|\|/g, '').replace(/\|/g, ',').replace(/॥[০-৯0-9]+॥/g, '');
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.rate = 0.82; // Slow, clear toddler-friendly pace
+      utterance.pitch = 1.08;
+      const voices = window.speechSynthesis.getVoices();
+      const matched = voices.find(v => v.lang.includes(langHint)) ||
+                      voices.find(v => v.lang.includes('hi-IN')) ||
+                      voices.find(v => v.lang.includes('en-IN'));
+      if (matched) utterance.voice = matched;
+      window.speechSynthesis.speak(utterance);
+      showToast('Reciting aloud slowly...', '🗣️');
+    }
+
+    // =========================================================================
+    // 5. EMOJI CONFETTI & TOAST HELPERS
+    // =========================================================================
+    function spawnEmojiBurst(x, y, emojis = ['🌟', '🪷', '🎉', '💛', '✨']) {
+      for (let i = 0; i < 6; i++) {
+        const el = document.createElement('div');
+        el.className = 'emoji-burst';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        const offsetX = (Math.random() - 0.5) * 120;
+        const offsetY = (Math.random() - 0.5) * 40;
+        el.style.left = `${Math.max(20, Math.min(window.innerWidth - 40, x + offsetX))}px`;
+        el.style.top = `${Math.max(40, y + offsetY)}px`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1100);
+      }
+    }
+
+    function celebrateWithToddler(event) {
+      playGentleSound('sparkle');
+      const rect = event.target.getBoundingClientRect();
+      spawnEmojiBurst(rect.left + rect.width / 2, rect.top, ['🎉', '🌟', '👏', '🪷', '❤️']);
+      showToast('Shabash! Wonderful chanting!', '🌟');
+    }
+
+    let toastTimer = null;
+    function showToast(msg, emoji = '✨') {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastText').textContent = msg;
+      document.getElementById('toastEmoji').textContent = emoji;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2400);
+    }
+
+    // =========================================================================
+    // 6. RENDERING & NAVIGATION LOGIC
+    // =========================================================================
+    function setMode(mode) {
+      state.mode = mode;
+      const btnT = document.getElementById('btnToddlerMode');
+      const btnP = document.getElementById('btnParentMode');
+      if (mode === 'toddler') {
+        btnT.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-saffron text-white shadow';
+        btnP.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-indigoDeep/70 hover:text-indigoDeep';
+        showToast('🧸 Toddler Play Mode: Big pictures, actions & stories!', '🧸');
+      } else {
+        btnP.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-indigoDeep text-white shadow';
+        btnT.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-indigoDeep/70 hover:text-indigoDeep';
+        showToast('📖 Parent Study Mode: Scripts, word meanings & notes!', '📖');
+      }
+      renderCurrentView();
+      if (state.modalItemId) renderModalContent(state.modalItemId);
+    }
+
+    function renderCategoryNav() {
+      const nav = document.getElementById('categoryNav');
+      nav.innerHTML = CATEGORIES.map(cat => {
+        const isActive = state.activeCategory === cat.id && !state.routineFilter && !state.searchQuery;
+        return `
+          <button onclick="selectCategory('${cat.id}')"
+            class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0 ${
+              isActive
+                ? 'bg-saffron text-white shadow-md scale-[1.02]'
+                : 'bg-white hover:bg-parchment text-indigoDeep border border-marigold/40'
+            }">
+            <span>${cat.icon}</span>
+            <span>${cat.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      state.activeCategory = catId;
+      state.routineFilter = null;
+      state.searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderCategoryNav();
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterByRoutine(routine) {
+      state.routineFilter = routine;
+      state.activeCategory = 'routine';
+      renderCategoryNav();
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (state.searchQuery) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderCategoryNav();
+      renderCurrentView();
+    }
+
+    function clearSearch() {
+      state.searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderCurrentView();
+    }
+
+    function getFilteredItems() {
+      if (state.searchQuery) {
+        return WISDOM_ITEMS.filter(item =>
+          item.title.toLowerCase().includes(state.searchQuery) ||
+          item.enTranslit.toLowerCase().includes(state.searchQuery) ||
+          item.bnTranslit.toLowerCase().includes(state.searchQuery) ||
+          item.devanagari.toLowerCase().includes(state.searchQuery) ||
+          item.explanation.toLowerCase().includes(state.searchQuery) ||
+          item.anecdote.toLowerCase().includes(state.searchQuery)
+        );
+      }
+      if (state.routineFilter) {
+        return WISDOM_ITEMS.filter(item => item.routine === state.routineFilter);
+      }
+      if (state.activeCategory === 'basket') {
+        return WISDOM_ITEMS.filter(item => state.favorites.includes(item.id));
+      }
+      return WISDOM_ITEMS.filter(item => item.category === state.activeCategory);
+    }
+
+    function renderHomeDashboard() {
+      // Render Star Tracker
+      const starRow = document.getElementById('starTrackerRow');
+      const starMsg = document.getElementById('starMessage');
+      starRow.innerHTML = [1, 2, 3, 4, 5].map(num => {
+        const earned = num <= state.starsEarned;
+        return `
+          <button onclick="setStars(${num}, event)" class="text-3xl sm:text-4xl transition-transform hover:scale-125 active:scale-90 focus:outline-none">
+            ${earned ? '⭐' : '☆'}
+          </button>
+        `;
+      }).join('');
+      const messages = [
+        'Tap a star when you chant your first verse!',
+        '1 Star! Wonderful start, little singer! 🌱',
+        '2 Stars! Your voice is so sweet! 🎶',
+        '3 Stars! Growing wiser every day! 🌳',
+        '4 Stars! Super chanting duo! 🚀',
+        '5 Stars! Golden Lotus Champion today! 🪷✨'
+      ];
+      starMsg.textContent = messages[state.starsEarned] || messages[0];
+
+      // Render 5 Elements
+      const elGrid = document.getElementById('elementsGrid');
+      elGrid.innerHTML = FIVE_ELEMENTS.map((el, idx) => `
+        <button onclick="triggerElement(${idx}, event)"
+          class="p-3.5 rounded-2xl border-2 ${el.color} text-center transition-transform hover:scale-105 active:scale-95 shadow-sm">
+          <div class="text-3xl mb-1">${el.emoji}</div>
+          <div class="font-bold text-xs sm:text-sm text-indigoDeep">${el.english}</div>
+          <div class="font-ben text-xs text-indigoDeep/75 mt-0.5">${el.name}</div>
+        </button>
+      `).join('');
+
+      // Render Strand Cards
+      const strandGrid = document.getElementById('strandCardsGrid');
+      strandGrid.innerHTML = CATEGORIES.filter(c => c.id !== 'home').map(cat => {
+        const count = WISDOM_ITEMS.filter(i => i.category === cat.id).length;
+        return `
+          <div onclick="selectCategory('${cat.id}')"
+            class="cursor-pointer p-5 rounded-3xl bg-white border-2 border-marigold/40 hover:border-saffron transition-all card-shadow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-3xl">${cat.icon}</span>
+                <span class="px-3 py-1 rounded-full bg-parchment text-xs font-bold text-saffron">${count} Gems</span>
+              </div>
+              <h4 class="font-bold text-lg text-indigoDeep">${cat.label}</h4>
+              <p class="text-xs sm:text-sm text-indigoDeep/75 mt-1 leading-relaxed">${cat.desc}</p>
+            </div>
+            <div class="mt-4 text-xs font-bold text-peacock flex items-center gap-1">
+              <span>Explore & Recite</span> <span>→</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setStars(num, event) {
+      state.starsEarned = (state.starsEarned === num) ? num - 1 : num;
+      localStorage.setItem('wisdom_stars', state.starsEarned);
+      playGentleSound('sparkle');
+      spawnEmojiBurst(event.clientX, event.clientY, ['⭐', '🌟', '✨']);
+      renderHomeDashboard();
+    }
+
+    function triggerElement(idx, event) {
+      const el = FIVE_ELEMENTS[idx];
+      playGentleSound('chime');
+      spawnEmojiBurst(event.clientX, event.clientY, [el.emoji, '✨']);
+      const banner = document.getElementById('elementBanner');
+      banner.innerHTML = `
+        <span class="text-3xl shrink-0">${el.emoji}</span>
+        <div>
+          <div class="font-bold text-indigoDeep">${el.name} — ${el.english}</div>
+          <div class="text-indigoDeep/85 mt-0.5">${el.prompt}</div>
+        </div>
+      `;
+    }
+
+    function renderCurrentView() {
+      updateBasketBadge();
+      const homeSec = document.getElementById('homeDashboard');
+      const cardsSec = document.getElementById('cardsSection');
+      const badgeTitle = document.getElementById('activeCategoryTitle');
+      const badgeCount = document.getElementById('activeItemCount');
+
+      const isHome = state.activeCategory === 'home' && !state.searchQuery && !state.routineFilter;
+      if (isHome) {
+        homeSec.classList.remove('hidden');
+        cardsSec.classList.add('hidden');
+        badgeTitle.textContent = '🏠 Home & Daily Hub';
+        badgeCount.textContent = `${WISDOM_ITEMS.length} Total Gems`;
+        renderHomeDashboard();
+        return;
+      }
+
+      homeSec.classList.add('hidden');
+      cardsSec.classList.remove('hidden');
+
+      const items = getFilteredItems();
+      const bannerTitle = document.getElementById('bannerTitle');
+      const bannerSubtitle = document.getElementById('bannerSubtitle');
+
+      if (state.searchQuery) {
+        bannerTitle.textContent = `🔍 Search Results for "${state.searchQuery}"`;
+        bannerSubtitle.textContent = 'Tap any card to open the full interactive story & recitation sheet.';
+        badgeTitle.textContent = `🔍 "${state.searchQuery}"`;
+      } else if (state.routineFilter) {
+        const labels = {
+          morning: '🌅 Morning Wake-Up Routine',
+          mealtime: '🥣 Mealtime & Sharing Routine',
+          playtime: '🦁 Active Play & Animal Stories',
+          bedtime: '🌙 Evening Lamp & Bedtime Routine'
+        };
+        bannerTitle.textContent = labels[state.routineFilter] || 'Routine';
+        bannerSubtitle.textContent = 'Curated verses and stories matched to this part of your son’s day.';
+        badgeTitle.textContent = bannerTitle.textContent;
+      } else if (state.activeCategory === 'basket') {
+        bannerTitle.textContent = '🧺 Today’s Saved Recitation Basket';
+        bannerSubtitle.textContent = 'Your favorite verses saved for quick bedtime or bath-time chanting.';
+        badgeTitle.textContent = '🧺 Today’s Basket';
+      } else {
+        const cat = CATEGORIES.find(c => c.id === state.activeCategory);
+        bannerTitle.textContent = `${cat.icon} ${cat.label}`;
+        bannerSubtitle.textContent = cat.desc;
+        badgeTitle.textContent = `${cat.icon} ${cat.label}`;
+      }
+      badgeCount.textContent = `${items.length} ${items.length === 1 ? 'Gem' : 'Gems'}`;
+
+      const emptyState = document.getElementById('emptyState');
+      const grid = document.getElementById('itemsGrid');
+
+      if (items.length === 0) {
+        emptyState.classList.remove('hidden');
+        grid.innerHTML = '';
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = items.map(item => {
+        const isFav = state.favorites.includes(item.id);
+        const isToddler = state.mode === 'toddler';
+
+        return `
+          <article class="bg-white rounded-3xl border-2 border-marigold/40 hover:border-saffron transition-all card-shadow overflow-hidden flex flex-col justify-between">
+            <!-- Top Illustration & Badges -->
+            <div>
+              <div class="bg-gradient-to-br from-parchment to-peachSoft/60 p-4 border-b border-marigold/30 relative">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="px-3 py-1 rounded-full bg-white/90 text-xs font-bold text-saffron shadow-sm">
+                    ${item.number}
+                  </span>
+                  <button onclick="toggleFavorite('${item.id}', event)"
+                    class="w-9 h-9 rounded-full bg-white/90 hover:bg-pink-50 flex items-center justify-center text-lg shadow-sm transition-transform active:scale-90"
+                    title="Save to Today's Basket">
+                    ${isFav ? '❤️' : '🤍'}
+                  </button>
+                </div>
+                <div onclick="openModal('${item.id}')" class="cursor-pointer py-1">
+                  ${item.svg}
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-5 space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 onclick="openModal('${item.id}')" class="cursor-pointer text-lg sm:text-xl font-bold text-indigoDeep hover:text-saffron transition-colors">
+                    ${item.emoji} ${item.title}
+                  </h3>
+                </div>
+
+                <!-- Action Prompt Pill (Always prominent in Toddler mode) -->
+                <div class="p-3 rounded-2xl bg-mintSoft border border-peacock/30 text-xs sm:text-sm font-bold text-indigoDeep flex items-center gap-2.5">
+                  <span class="text-xl shrink-0">🤸</span>
+                  <span>${item.actionPrompt}</span>
+                </div>
+
+                <!-- Verses Display -->
+                <div class="p-3.5 rounded-2xl bg-cream border border-marigold/30 space-y-2">
+                  <p class="font-dev text-base sm:text-lg font-bold text-indigoDeep whitespace-pre-line">${item.devanagari}</p>
+                  <p class="text-xs sm:text-sm font-bold text-saffron whitespace-pre-line">${item.enTranslit}</p>
+                  ${!isToddler ? `<p class="font-ben text-xs sm:text-sm font-semibold text-indigoDeep/85 whitespace-pre-line pt-1 border-t border-marigold/20">${item.bnTranslit}</p>` : ''}
+                </div>
+
+                <!-- Toddler Anecdote vs Parent Study Details -->
+                ${isToddler ? `
+                  <div class="p-3.5 rounded-2xl bg-peachSoft/70 text-xs sm:text-sm text-indigoDeep leading-relaxed">
+                    <span class="font-bold text-lotus">🧸 Story for Little One:</span> ${item.anecdote}
+                  </div>
+                ` : `
+                  <div class="space-y-2.5 text-xs sm:text-sm text-indigoDeep/90">
+                    <div>
+                      <span class="font-bold text-indigoDeep">💡 Meaning:</span> ${item.explanation}
+                    </div>
+                    <div class="p-3 rounded-2xl bg-peachSoft/70">
+                      <span class="font-bold text-lotus">🧸 Toddler Anecdote:</span> ${item.anecdote}
+                    </div>
+                  </div>
+                `}
+              </div>
+            </div>
+
+            <!-- Card Footer Actions -->
+            <div class="px-5 py-3 bg-parchment/70 border-t border-marigold/25 flex items-center justify-between gap-2">
+              <button onclick="speakText(\`${item.enTranslit.replace(/`/g, '')}\`)"
+                class="px-3.5 py-2 rounded-xl bg-white hover:bg-peacock hover:text-white border border-peacock/40 text-xs font-bold text-indigoDeep transition-all flex items-center gap-1.5">
+                <span>🗣️</span> <span>Recite Aloud</span>
+              </button>
+              <button onclick="openModal('${item.id}')"
+                class="px-4 py-2 rounded-xl bg-saffron hover:bg-orange-500 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1">
+                <span>${isToddler ? 'Open Story Card' : 'Word-by-Word & Card'}</span> <span>→</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. FAVORITES / BASKET MANAGEMENT
+    // =========================================================================
+    function toggleFavorite(id, event) {
+      if (event) event.stopPropagation();
+      const idx = state.favorites.indexOf(id);
+      if (idx === -1) {
+        state.favorites.push(id);
+        playGentleSound('sparkle');
+        showToast('Added to Today’s Recitation Basket!', '❤️');
+      } else {
+        state.favorites.splice(idx, 1);
+        showToast('Removed from Basket', '🧺');
+      }
+      localStorage.setItem('wisdom_favorites', JSON.stringify(state.favorites));
+      updateBasketBadge();
+      renderCurrentView();
+      if (state.modalItemId === id) updateModalFavButton(id);
+    }
+
+    function updateBasketBadge() {
+      document.getElementById('basketCount').textContent = state.favorites.length;
+    }
+
+    // =========================================================================
+    // 8. FULL-SCREEN STORY & RECITATION FLASHCARD MODAL
+    // =========================================================================
+    function openModal(id) {
+      state.modalItemId = id;
+      const item = WISDOM_ITEMS.find(i => i.id === id);
+      if (!item) return;
+      playGentleSound(item.soundEffect || 'chime');
+      renderModalContent(id);
+      document.getElementById('storyModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      state.modalItemId = null;
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      document.getElementById('storyModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function openRandomStory() {
+      const randomItem = WISDOM_ITEMS[Math.floor(Math.random() * WISDOM_ITEMS.length)];
+      openModal(randomItem.id);
+    }
+
+    function navigateModal(direction) {
+      const list = state.activeCategory === 'home' ? WISDOM_ITEMS : getFilteredItems();
+      const pool = list.length > 0 ? list : WISDOM_ITEMS;
+      const currentIdx = pool.findIndex(i => i.id === state.modalItemId);
+      const nextIdx = (currentIdx + direction + pool.length) % pool.length;
+      openModal(pool[nextIdx].id);
+    }
+
+    function toggleCurrentModalFavorite() {
+      if (state.modalItemId) toggleFavorite(state.modalItemId);
+    }
+
+    function updateModalFavButton(id) {
+      const btn = document.getElementById('modalFavBtn');
+      btn.textContent = state.favorites.includes(id) ? '❤️' : '🤍';
+    }
+
+    function renderModalContent(id) {
+      const item = WISDOM_ITEMS.find(i => i.id === id);
+      const cat = CATEGORIES.find(c => c.id === item.category);
+      document.getElementById('modalCategoryBadge').textContent = `${cat.icon} ${cat.label}`;
+      document.getElementById('modalNumberBadge').textContent = item.number;
+      updateModalFavButton(id);
+
+      const modalBody = document.getElementById('modalBody');
+      modalBody.innerHTML = `
+        <!-- Illustration & Interactive Sound/Action Button -->
+        <div class="rounded-3xl bg-gradient-to-br from-parchment via-peachSoft to-mintSoft/50 p-5 border-2 border-marigold/40 text-center space-y-3">
+          <div class="max-w-xs mx-auto">${item.svg}</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-indigoDeep">${item.emoji} ${item.title}</h2>
+          <div class="inline-flex flex-wrap items-center justify-center gap-2">
+            <button onclick="playGentleSound('${item.soundEffect}'); spawnEmojiBurst(event.clientX, event.clientY, ['${item.emoji}', '✨', '🎶'])"
+              class="px-4 py-2.5 rounded-2xl bg-peacock hover:bg-teal-600 text-white font-bold text-xs sm:text-sm shadow-md transition-transform active:scale-95 flex items-center gap-2">
+              <span>🔊</span> <span>Play Fun Sound & Sparkles!</span>
+            </button>
+            <button onclick="speakText(\`${item.enTranslit.replace(/`/g, '')}\`)"
+              class="px-4 py-2.5 rounded-2xl bg-saffron hover:bg-orange-500 text-white font-bold text-xs sm:text-sm shadow-md transition-transform active:scale-95 flex items-center gap-2">
+              <span>🗣️</span> <span>Recite Verse Aloud</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Toddler Action Prompt -->
+        <div class="p-4 rounded-2xl bg-mintSoft border-2 border-peacock/40 flex items-center gap-3">
+          <span class="text-3xl">🤸</span>
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-peacock">Play Together Action</div>
+            <div class="text-sm sm:text-base font-bold text-indigoDeep">${item.actionPrompt}</div>
+          </div>
+        </div>
+
+        <!-- Devanagari, English & Bengali Transliterations -->
+        <div class="p-5 rounded-3xl bg-white border-2 border-marigold/40 space-y-3 shadow-sm">
+          <div>
+            <div class="text-xs font-bold uppercase text-indigoDeep/50 mb-1">Devanagari / মূল পাঠ</div>
+            <p class="font-dev text-xl sm:text-2xl font-bold text-indigoDeep whitespace-pre-line">${item.devanagari}</p>
+          </div>
+          <div class="pt-2 border-t border-marigold/20">
+            <div class="text-xs font-bold uppercase text-saffron mb-1">English Transliteration</div>
+            <p class="text-sm sm:text-base font-bold text-indigoDeep/90 whitespace-pre-line">${item.enTranslit}</p>
+          </div>
+          <div class="pt-2 border-t border-marigold/20">
+            <div class="text-xs font-bold uppercase text-peacock mb-1">বাংলা উচ্চারণ (Bengali Transliteration)</div>
+            <p class="font-ben text-base sm:text-lg font-semibold text-indigoDeep/90 whitespace-pre-line">${item.bnTranslit}</p>
+          </div>
+        </div>
+
+        <!-- Toddler Story / Anecdote -->
+        <div class="p-5 rounded-3xl bg-peachSoft border-2 border-lotus/30 space-y-1.5">
+          <h4 class="font-bold text-base sm:text-lg text-lotus flex items-center gap-2">
+            <span>🧸</span> <span>Story & Example for Your Little One</span>
+          </h4>
+          <p class="text-sm sm:text-base text-indigoDeep leading-relaxed font-semibold">${item.anecdote}</p>
+        </div>
+
+        <!-- Full Explanation -->
+        <div class="p-5 rounded-3xl bg-parchment border border-marigold/40 space-y-1.5">
+          <h4 class="font-bold text-base sm:text-lg text-indigoDeep flex items-center gap-2">
+            <span>💡</span> <span>Deeper Meaning (For As He Grows)</span>
+          </h4>
+          <p class="text-sm sm:text-base text-indigoDeep/85 leading-relaxed">${item.explanation}</p>
+        </div>
+
+        <!-- Word-by-Word Dictionary Pills -->
+        <div class="p-5 rounded-3xl bg-white border border-marigold/40 space-y-3">
+          <h4 class="font-bold text-base sm:text-lg text-indigoDeep flex items-center gap-2">
+            <span>🔤</span> <span>Word-by-Word Meaning (শব্দার্থ)</span>
+          </h4>
+          <div class="flex flex-wrap gap-2">
+            ${item.words.map(w => `
+              <div class="px-3.5 py-2 rounded-2xl bg-cream border border-marigold/40 text-xs sm:text-sm">
+                <span class="font-bold text-indigoDeep">${w.skt}:</span>
+                <span class="text-indigoDeep/80">${w.mean}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.modalItemId) closeModal();
+    });
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategoryNav();
+      renderCurrentView();
+    });
+  </script>
+</body>
+</html>
